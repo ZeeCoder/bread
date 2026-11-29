@@ -42,14 +42,13 @@ Found 2026-11-29, comparing with commit `00b55a6`:
 - Nothing is left for features that don't exist
 - The default recipe's numbers are unchanged, and `pnpm check` and the Playwright suite pass
 
-## Progress
+## Outcome
 
-2026-11-29 (`0c3e1c0`): the rework is on `master` and everything in "Done when" holds. The recipe
-is in `src/recipe/` (model and maths, reducer, default recipe, unit tests), the components in
-`src/calculator/`; the default recipe's screenshots didn't change.
+2026-11-29 (`0c3e1c0`, `9d8ea23`): the recipe is in `src/recipe/`: `recipe.ts` (an ingredient is a
+type and one weight, with the split into flour, water and salt and the maths shown on screen),
+`reducer.ts` (set a weight, add or remove a flour, multiply) and `default-recipe.ts`, with Vitest
+unit tests that `pnpm check` runs. The components are in `src/calculator/`, file names are
+`kebab-case`, and `order`, the recipe `version` and the other leftovers are gone. A flour added with
 
-Left: the user's answer on where a flour added with + goes. It still goes after water, as before.
-If it joins the others, insert it after the last flour (before salt and water when there is none),
-and update `src/recipe/reducer.test.ts`, the `e2e/` tests that take the last row or input for the
-new flour (`calculator.spec.ts`, `screenshots.spec.ts`) and the note in `AGENTS.md` if it changes.
-Record the answer in `docs/decisions/`.
+- now joins the other flours, before the salt and water (decision 020); the default recipe's numbers
+  are unchanged. Rounding on scaling is in task 017.
