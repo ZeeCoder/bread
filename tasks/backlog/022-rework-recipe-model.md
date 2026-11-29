@@ -21,7 +21,8 @@ Found 2026-11-29, comparing with commit `00b55a6`:
   keep the rules in one place
 - Left from a multiple-recipe plan that was never built: `Recipe.version` (never read),
   `key={DefaultRecipe.id}` and its comment (there is one recipe), and `order`, which repeats the
-  array order. Tasks 008 and 010 may want an id and a version later, in whatever shape they need
+  array order. Tasks 008 and 010 may want an id and a version later, in whatever shape they need.
+  An added flour's `key` is made from its `order` (task 019), so dropping `order` needs another key
 - A flour added with + goes after water, because it gets the last `order` plus one, so its running
   scale weight counts it after the water. The 2020 app did the same; ask the user whether it should
   join the other flours instead

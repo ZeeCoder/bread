@@ -43,3 +43,17 @@ Brought in by the migration (found 2026-11-29):
 - The unused code, packages and files are gone, with `pnpm check` and the e2e suite passing
 - The ingredient rows line up, and the phone video fills its frame
 - The old pull requests are closed and the homepage points at `sourdough.vercel.app`
+
+## Outcome
+
+Done 2026-11-29.
+
+- Removed `cn`, `tw-animate-css`, `nanoid` (an added flour's key is its `order`), `IngredientTypes`,
+  `icon-144.png`, `icon-512.png`, the stale `.gitignore` lines (`.env*.local` stays ignored), and
+  `CHANGELOG.md` with the `version` field (decision 016). The screenshots came out identical
+- Ingredient rows share the parent grid's columns through subgrid (`Calculator.tsx`,
+  `IngredientRow.tsx`); `e2e/calculator.spec.ts` checks that they line up
+- `e2e/screenshots.spec.ts` records each project at its viewport's size
+- Closed the 22 Dependabot pull requests and deleted their branches, set the homepage to
+  `sourdough.vercel.app`, deleted `vite-migration`. `arch` is kept (decision 018)
+- The default Node stays 24 (decision 017): use `nvm use` in the project
