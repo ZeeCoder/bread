@@ -41,3 +41,15 @@ Found 2026-11-29, comparing with commit `00b55a6`:
 - The recipe maths is outside the components, with unit tests that `pnpm check` or CI runs
 - Nothing is left for features that don't exist
 - The default recipe's numbers are unchanged, and `pnpm check` and the Playwright suite pass
+
+## Progress
+
+2026-11-29 (`0c3e1c0`): the rework is on `master` and everything in "Done when" holds. The recipe
+is in `src/recipe/` (model and maths, reducer, default recipe, unit tests), the components in
+`src/calculator/`; the default recipe's screenshots didn't change.
+
+Left: the user's answer on where a flour added with + goes. It still goes after water, as before.
+If it joins the others, insert it after the last flour (before salt and water when there is none),
+and update `src/recipe/reducer.test.ts`, the `e2e/` tests that take the last row or input for the
+new flour (`calculator.spec.ts`, `screenshots.spec.ts`) and the note in `AGENTS.md` if it changes.
+Record the answer in `docs/decisions/`.
