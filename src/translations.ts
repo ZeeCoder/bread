@@ -19,7 +19,7 @@ const translations: Record<string, Record<string, string>> = {
     water: "Víz",
     flour: "Liszt",
     plainFlour: "Finomliszt",
-    ryeFlour: "Rozslizst",
+    ryeFlour: "Rozsliszt",
     wholemealFlour: "Teljeskiőrlésű Liszt",
     contact: "Kapcsolat",
   },
