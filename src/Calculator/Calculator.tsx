@@ -1,5 +1,4 @@
 import { use, useReducer, type ChangeEvent, type ReactNode } from "react";
-import { nanoid } from "nanoid";
 import { Divide, Plus, X } from "lucide-react";
 import { LanguageContext } from "@/language-context";
 import type { Ingredient, Recipe } from "@/DefaultRecipe";
@@ -67,14 +66,17 @@ const Calculator = ({ recipe: loadedRecipe }: { recipe: Recipe }) => {
     }
   };
 
-  const addFlour = () =>
+  const addFlour = () => {
+    // One past the last row, so it is also a key no other row has.
+    const order = (ingredients.at(-1)?.order ?? 0) + 1;
+
     // todo support adding with label and different types on top of flour
     dispatch({
       type: "addIngredient",
       ingredient: {
         type: "flour",
-        key: nanoid(5),
-        order: (ingredients.at(-1)?.order ?? 0) + 1,
+        key: String(order),
+        order,
         flourWeight: 0,
         waterWeight: 0,
         saltWeight: 0,
@@ -82,6 +84,7 @@ const Calculator = ({ recipe: loadedRecipe }: { recipe: Recipe }) => {
         translateLabel: true,
       },
     });
+  };
 
   return (
     // overflow-clip (not hidden) so the sticky summary still sticks to the viewport.

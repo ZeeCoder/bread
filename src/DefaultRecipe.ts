@@ -1,10 +1,3 @@
-export enum IngredientTypes {
-  Flour = "flour",
-  Salt = "salt",
-  Starter = "starter",
-  Water = "water",
-}
-
 export type Ingredient = {
   key: string;
   order: number;

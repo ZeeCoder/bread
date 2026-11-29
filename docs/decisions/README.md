@@ -54,3 +54,6 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [013](013-task-board-artifact.md)         | The task board is published as a claude.ai artifact                    | tooling |
 | [014](014-pwa-stays-dropped.md)           | The PWA is not coming back                                             | tooling |
 | [015](015-old-service-worker-wont-fix.md) | The 2020 app's service worker is left alone (won't fix)                | release |
+| [016](016-no-changelog.md)                | No changelog and no version number                                     | tooling |
+| [017](017-default-node-stays-24.md)       | The development machine's default Node stays 24                        | tooling |
+| [018](018-keep-arch-branch.md)            | The local arch branch is kept                                          | process |

@@ -63,6 +63,22 @@ test("flours can be added and removed", async ({ page }) => {
   await expect(page.getByTestId("flour-total")).toHaveText("Flour: 625g");
 });
 
+test("added flours are edited and removed independently", async ({ page }) => {
+  const add = page.getByRole("button", { name: "Add Flour" });
+  const inputs = page.getByRole("spinbutton");
+
+  await add.click();
+  await add.click();
+  await inputs.nth(6).fill("10");
+  await inputs.nth(7).fill("20");
+  await expect(page.getByTestId("flour-total")).toHaveText("Flour: 630g");
+
+  await page.getByRole("button", { name: "Remove Flour", exact: true }).first().click();
+  await add.click();
+  await inputs.last().fill("5");
+  await expect(page.getByTestId("flour-total")).toHaveText("Flour: 625g");
+});
+
 test("language toggle translates and persists across reloads", async ({ page }) => {
   await page.getByRole("button", { name: "Switch language to HU" }).click();
 
