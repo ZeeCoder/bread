@@ -5,7 +5,7 @@ priority: low
 ---
 
 Unused code, packages, files and GitHub items from before the migration, and small faults it brought
-in. The code that was carried over and wants reworking is task 022.
+in. The code that was carried over and wants reworking is task 022, the safeguards 023.
 
 ## Context
 
@@ -38,16 +38,8 @@ Brought in by the migration (found 2026-11-29):
 - `e2e/screenshots.spec.ts` records video at 1280×900 for both projects, so the phone
   `walkthrough.webm` is a 412 px phone in the corner of a grey frame
 
-Gaps in the new setup, not leftovers (to decide, not agreed):
-
-- No CI. Pushing `master` deploys production after only `tsc` and the Vite build; the Playwright
-  suite runs only when someone runs it
-- `tsconfig.json` gives `src/` the Node types too, so browser code using `process` type-checks
-- oxlint warnings (the `suspicious` category) exit 0, so `pnpm check` and the hook let them through
-
 ## Done when
 
 - The unused code, packages and files are gone, with `pnpm check` and the e2e suite passing
 - The ingredient rows line up, and the phone video fills its frame
-- Each gap is fixed or turned down by the user
 - The old pull requests are closed and the homepage points at `sourdough.vercel.app`
