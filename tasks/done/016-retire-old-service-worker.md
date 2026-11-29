@@ -45,6 +45,6 @@ names redirect (decision 011), and a worker's update check doesn't follow redire
 
 ## Outcome
 
-2026-11-29: closed without building it. The user: no one really used the app before, so there are
-no installed workers worth reaching. `tools/sw_upgrade.mjs` was removed with it (it is in commit
+2026-11-29: won't fix (decision 015). No one really used the app before, so there are no installed
+workers worth reaching. `tools/sw_upgrade.mjs` was removed with it (it is in commit
 `58261fb`). No app code changed; decision 004 stands.
