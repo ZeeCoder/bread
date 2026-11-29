@@ -37,7 +37,7 @@ for (const capture of ["screenshots", "video"] as const) {
     await page.getByRole("button", { name: "Remove Rye Flour" }).click();
     await pause();
     await page.getByRole("button", { name: "Add Flour" }).click();
-    await page.getByTestId("ingredient").last().getByRole("spinbutton").fill("150");
+    await page.getByLabel("Flour", { exact: true }).fill("150");
     await pause();
     await shot("04-flour-swapped");
 

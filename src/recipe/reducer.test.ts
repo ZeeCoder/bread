@@ -13,10 +13,18 @@ describe("recipeReducer", () => {
     expect(weights(recipe)).toEqual([150, 375, 75, 75, 15, 420]);
   });
 
-  test("adds an empty flour at the end", () => {
+  test("adds an empty flour after the other flours", () => {
     const recipe = recipeReducer(defaultRecipe, { type: "addFlour" });
 
-    expect(recipe.at(-1)).toEqual({ id: 7, type: "flour", label: "flour", weight: 0 });
+    expect(ids(recipe)).toEqual([1, 2, 3, 4, 7, 5, 6]);
+    expect(recipe[4]).toEqual({ id: 7, type: "flour", label: "flour", weight: 0 });
+  });
+
+  test("adds a flour before the salt and water when no flour is left", () => {
+    const without = defaultRecipe.filter((ingredient) => ingredient.type !== "flour");
+    const recipe = recipeReducer(without, { type: "addFlour" });
+
+    expect(ids(recipe)).toEqual([1, 7, 5, 6]);
   });
 
   test("keeps ids unique across adding and removing", () => {
@@ -25,7 +33,7 @@ describe("recipeReducer", () => {
     recipe = recipeReducer(recipe, { type: "removeIngredient", id: 7 });
     recipe = recipeReducer(recipe, { type: "addFlour" });
 
-    expect(ids(recipe)).toEqual([1, 2, 3, 4, 5, 6, 8, 9]);
+    expect(ids(recipe)).toEqual([1, 2, 3, 4, 8, 9, 5, 6]);
   });
 
   test("removes an ingredient", () => {

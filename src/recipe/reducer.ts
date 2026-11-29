@@ -14,7 +14,15 @@ export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
       );
     case "addFlour": {
       const id = Math.max(0, ...recipe.map((ingredient) => ingredient.id)) + 1;
-      return [...recipe, { id, type: "flour", label: "flour", weight: 0 }];
+      // It joins the other flours, which are weighed before the salt and the water (decision 020).
+      const next = recipe.findIndex(({ type }) => type === "salt" || type === "water");
+
+      return recipe.toSpliced(next === -1 ? recipe.length : next, 0, {
+        id,
+        type: "flour",
+        label: "flour",
+        weight: 0,
+      });
     }
     case "removeIngredient":
       return recipe.filter((ingredient) => ingredient.id !== action.id);

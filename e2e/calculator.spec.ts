@@ -83,23 +83,47 @@ test("flours can be added and removed", async ({ page }) => {
 
   await page.getByRole("button", { name: "Add Flour" }).click();
   await expect(rows).toHaveCount(6);
-  await rows.last().getByRole("spinbutton").fill("100");
+  await page.getByLabel("Flour", { exact: true }).fill("100");
   await expect(page.getByTestId("flour-total")).toHaveText("Flour: 625g");
+});
+
+test("an added flour joins the other flours, before salt and water", async ({ page }) => {
+  await page.getByRole("button", { name: "Add Flour" }).click();
+  await page.getByLabel("Flour", { exact: true }).fill("100");
+
+  await expect(page.getByTestId("ingredient").locator("label")).toHaveText([
+    "Starter",
+    "Plain Flour",
+    "Rye Flour",
+    "Wholemeal Flour",
+    "Flour",
+    "Salt",
+    "Water",
+  ]);
+  await expect(page.getByTestId("scale-weight")).toHaveText([
+    "150g",
+    "525g",
+    "600g",
+    "675g",
+    "775g",
+    "790g",
+    "1150g",
+  ]);
 });
 
 test("added flours are edited and removed independently", async ({ page }) => {
   const add = page.getByRole("button", { name: "Add Flour" });
-  const inputs = page.getByRole("spinbutton");
+  const added = page.getByLabel("Flour", { exact: true });
 
   await add.click();
   await add.click();
-  await inputs.nth(6).fill("10");
-  await inputs.nth(7).fill("20");
+  await added.nth(0).fill("10");
+  await added.nth(1).fill("20");
   await expect(page.getByTestId("flour-total")).toHaveText("Flour: 630g");
 
   await page.getByRole("button", { name: "Remove Flour", exact: true }).first().click();
   await add.click();
-  await inputs.last().fill("5");
+  await added.last().fill("5");
   await expect(page.getByTestId("flour-total")).toHaveText("Flour: 625g");
 });
 
