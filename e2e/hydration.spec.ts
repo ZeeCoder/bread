@@ -59,7 +59,7 @@ test("dragging stops with no water and with the bar full", async ({ page }) => {
   await drag(page, -45);
   await drag(page, -45);
   await expect(hydration(page)).toHaveText("13%");
-  await expect(water(page)).toHaveValue("");
+  await expect(water(page)).toHaveValue("0");
   await expect(page.getByTestId("water-total")).toHaveText("Water: 75g");
 
   await drag(page, 48);
@@ -138,7 +138,7 @@ test("the keyboard moves the water too", async ({ page }) => {
   await expect(hydration(page)).toHaveText("74%");
   await expect(water(page)).toHaveValue("369");
   await page.keyboard.press("Home");
-  await expect(water(page)).toHaveValue("");
+  await expect(water(page)).toHaveValue("0");
   await page.keyboard.press("End");
   await expect(water(page)).toHaveValue("525");
 });

@@ -61,3 +61,4 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [020](020-added-flours-join-the-flours.md)   | A flour added with + joins the other flours                            | calculator |
 | [021](021-weight-fields-take-digits-only.md) | Weight fields take digits only                                         | calculator |
 | [022](022-phones-only.md)                    | Phones only; a desktop gets an "open it on your phone" screen          | ui         |
+| [023](023-zero-weight-shows-0.md)            | A weight of zero shows 0                                               | calculator |

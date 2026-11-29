@@ -102,6 +102,30 @@ test("weight fields take digits only", async ({ page, context }) => {
   await expect(page.getByTestId("scale-weight").nth(4)).toHaveText("693g");
 });
 
+test("a weight of zero shows 0, and an emptied field stays empty until left", async ({ page }) => {
+  const salt = page.getByLabel("Salt");
+
+  await salt.focus();
+  await page.keyboard.press("Backspace");
+  await expect(salt).toHaveValue("");
+  await expect(page.getByTestId("scale-weight").nth(4)).toHaveText("675g");
+  await page.keyboard.type("18");
+  await expect(salt).toHaveValue("18");
+
+  await salt.fill("");
+  await salt.blur();
+  await expect(salt).toHaveValue("0");
+
+  // Typing on from a 0 leaves no leading zero.
+  await salt.focus();
+  await page.keyboard.press("End");
+  await page.keyboard.type("5");
+  await expect(salt).toHaveValue("5");
+
+  await page.getByRole("button", { name: "Add Flour" }).click();
+  await expect(page.getByLabel("Flour", { exact: true })).toHaveValue("0");
+});
+
 test("flours can be added and removed", async ({ page }) => {
   const rows = page.getByTestId("ingredient");
 

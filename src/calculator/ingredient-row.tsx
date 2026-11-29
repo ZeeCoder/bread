@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import { Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,10 @@ type Props = {
  */
 const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRemove }: Props) => {
   const id = useId();
+  // A weight of 0 shows as 0, except in a field just emptied by typing, which stays empty to be
+  // typed into.
+  const [emptied, setEmptied] = useState(false);
+  if (emptied && weight !== 0) setEmptied(false);
 
   return (
     <div
@@ -37,7 +41,7 @@ const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRem
         inputMode="numeric"
         enterKeyHint="done"
         autoComplete="off"
-        value={weight || ""}
+        value={emptied && weight === 0 ? "" : weight}
         // Refusing a typed character before it lands keeps the selection.
         onBeforeInput={(event) => {
           if (parseWeight(event.data) === null) event.preventDefault();
@@ -45,8 +49,11 @@ const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRem
         // This also catches what gets past that, such as a paste.
         onChange={(event) => {
           const typed = parseWeight(event.target.value);
-          if (typed !== null) onChange(typed);
+          if (typed === null) return;
+          setEmptied(event.target.value === "");
+          onChange(typed);
         }}
+        onBlur={() => setEmptied(false)}
         onFocus={(event) => event.currentTarget.select()}
         className="h-11 border-none bg-white/40 text-xl shadow-none [grid-area:input] md:text-xl"
       />
