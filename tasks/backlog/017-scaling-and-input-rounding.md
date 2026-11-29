@@ -1,7 +1,7 @@
 ---
 title: Stop scaling and typing from silently changing weights
 area: calculator
-priority: normal
+priority: low
 ---
 
 Each multiplier rounds the weights the previous one left behind, and there is no way back to them

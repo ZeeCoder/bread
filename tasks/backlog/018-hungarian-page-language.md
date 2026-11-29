@@ -1,7 +1,7 @@
 ---
 title: Finish the Hungarian version for screen readers and browsers
 area: text
-priority: normal
+priority: low
 ---
 
 In Hungarian the page still says it is English.
