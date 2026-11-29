@@ -30,7 +30,7 @@ test("weight inputs show their full value", async ({ page }) => {
   await page.getByLabel("Plain Flour", { exact: true }).fill("12345");
 
   const clipped = await page
-    .getByRole("spinbutton")
+    .getByRole("textbox")
     .evaluateAll((inputs) =>
       (inputs as HTMLInputElement[])
         .filter((input) => input.scrollWidth > input.clientWidth)

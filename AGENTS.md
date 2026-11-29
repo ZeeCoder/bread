@@ -69,5 +69,6 @@ already decided there.
 - React 19 style: `use(Context)`, `<Context value>`, no `forwardRef` in new code, no prop-types
   (decision 007)
 - Weights are kept exact, so scaling can be undone, and shown in whole grams (`summarizeRecipe`).
-  The starter is half flour, half water; in the totals its odd gram counts as water
+  The starter is half flour, half water; in the totals its odd gram counts as water. A weight field
+  takes digits only (decision 021)
 - The only thing the app stores is the language, in `localStorage` (decision 005)

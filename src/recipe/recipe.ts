@@ -72,9 +72,9 @@ export const summarizeRecipe = (recipe: Recipe) => {
   };
 };
 
-/** A typed weight in whole grams; anything that isn't a positive number is 0. */
-export const parseWeight = (value: string): number => {
-  const number = parseInt(value);
-
-  return number > 0 ? number : 0;
-};
+/**
+ * What is typed into a weight field, in whole grams; an empty field is 0. Weights are digits only
+ * (decision 021): `null` for anything else, which the field refuses.
+ */
+export const parseWeight = (value: string): number | null =>
+  /^\d*$/.test(value) ? Number(value) : null;

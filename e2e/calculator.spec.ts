@@ -51,7 +51,7 @@ test("multipliers scale the whole recipe", async ({ page }) => {
 });
 
 test("scaling down and back up returns the weights", async ({ page }) => {
-  const inputs = page.getByRole("spinbutton");
+  const inputs = page.getByRole("textbox");
   const values = () =>
     inputs.evaluateAll((elements) =>
       elements.map((element) => (element as HTMLInputElement).value),
@@ -72,6 +72,34 @@ test("scaling down and back up returns the weights", async ({ page }) => {
   await click(0.5);
   await click(2);
   await expect.poll(values).toEqual(original);
+});
+
+test("weight fields take digits only", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  const salt = page.getByLabel("Salt");
+  await expect(salt).toHaveAttribute("inputmode", "numeric");
+
+  // Focusing selects the weight. A refused key leaves both alone, so a digit then replaces it.
+  await salt.focus();
+  await page.keyboard.press(".");
+  await expect(salt).toHaveValue("15");
+  await page.keyboard.press("2");
+  await expect(salt).toHaveValue("2");
+
+  await page.keyboard.type(".,-+e 5");
+  await expect(salt).toHaveValue("25");
+
+  const paste = async (text: string) => {
+    await page.evaluate((value) => navigator.clipboard.writeText(value), text);
+    await salt.selectText();
+    await page.keyboard.press("ControlOrMeta+V");
+  };
+  await paste("1,5");
+  await expect(salt).toHaveValue("25");
+  await expect(page.getByTestId("scale-weight").nth(4)).toHaveText("700g");
+  await paste("18");
+  await expect(salt).toHaveValue("18");
+  await expect(page.getByTestId("scale-weight").nth(4)).toHaveText("693g");
 });
 
 test("flours can be added and removed", async ({ page }) => {

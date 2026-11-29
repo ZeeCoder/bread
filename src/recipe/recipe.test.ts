@@ -71,11 +71,14 @@ describe("summarizeRecipe", () => {
 describe("parseWeight", () => {
   test.each([
     ["420", 420],
-    ["", 0],
-    ["abc", 0],
-    ["-5", 0],
+    ["007", 7],
     ["0", 0],
+    ["", 0],
   ])("reads %j as %i", (value, weight) => {
     expect(parseWeight(value)).toBe(weight);
+  });
+
+  test.each(["1.5", "1,5", ".", "-5", "+5", "1e3", " 15", "abc"])("refuses %j", (value) => {
+    expect(parseWeight(value)).toBeNull();
   });
 });

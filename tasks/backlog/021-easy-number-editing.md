@@ -11,8 +11,9 @@ precise inputs via keyboard as well."
 ## Context
 
 - The only number inputs today are the ingredient weights: `src/calculator/ingredient-row.tsx`, a
-  `type="number"` field that selects its content on focus. `parseWeight`
-  (`src/recipe/recipe.ts`) cleans the value and `src/recipe/reducer.ts` changes the recipe
+  text field with a numeric keypad that selects its content on focus. `parseWeight`
+  (`src/recipe/recipe.ts`) refuses anything but digits (decision 021) and `src/recipe/reducer.ts`
+  changes the recipe
 - The shape asked for: editing a number opens something like a modal, with a slider that keeps
   moving after a flick (momentum), and a way to type the exact value on the keyboard. The modal is
   an example ("like"), so show a prototype and let the user pick; the picks become decisions
@@ -25,8 +26,8 @@ precise inputs via keyboard as well."
   screen
 - The slider has to work without touch too (keyboard, screen reader). Any new text goes into
   `src/translations.ts` in both languages
-- Related: 017 (a typed decimal is silently changed), 020 (mobile-only, so one editor for all
-  screens), 015 (design revisit)
+- Related: 017 (exact weights, digits only), 020 (mobile-only, so one editor for all screens),
+  015 (design revisit)
 
 ## Done when
 

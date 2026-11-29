@@ -34,12 +34,21 @@ const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRem
       </label>
       <Input
         id={id}
-        type="number"
+        // Not `type="number"`, which lets decimals, signs and exponents be typed.
+        type="text"
         inputMode="numeric"
         enterKeyHint="done"
-        min={0}
+        autoComplete="off"
         value={weight || ""}
-        onChange={(event) => onChange(parseWeight(event.target.value))}
+        // Refusing a typed character before it lands keeps the selection.
+        onBeforeInput={(event) => {
+          if (parseWeight(event.data) === null) event.preventDefault();
+        }}
+        // This also catches what gets past that, such as a paste.
+        onChange={(event) => {
+          const typed = parseWeight(event.target.value);
+          if (typed !== null) onChange(typed);
+        }}
         onFocus={(event) => event.currentTarget.select()}
         className="h-11 border-none bg-white/40 text-xl shadow-none [grid-area:input] md:text-xl"
       />
