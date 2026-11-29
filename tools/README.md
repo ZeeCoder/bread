@@ -47,14 +47,6 @@ still running: stop that process (find it with `pgrep -af 'vite preview'`), not 
 
 Failures keep a trace, a screenshot and a video in `test-results/` (git-ignored).
 
-## Upgrading from the 2020 app
-
-`pnpm build && node tools/sw_upgrade.mjs` checks that a browser holding the 2020 app's service
-worker gets the current build. It downloads the 2020 deployment into `build/old-2020/`, installs it
-in headless Chromium under `bread.localhost:4391`, then serves `dist/` there and visits three more
-times. It exits non-zero if the old app is still showing (task 016). It needs that deployment to
-still exist on Vercel and network access (the old worker also loads Workbox from Google's CDN).
-
 ## Screenshots
 
 `pnpm screenshots` walks through the app (default recipe, editing water, doubling, swapping a flour,

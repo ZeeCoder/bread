@@ -6,6 +6,9 @@ total flour and water, and the hydration, and scales the recipe up or down. Engl
 It's a client-only single page: Vite, React 19, TypeScript, Tailwind CSS 4 and shadcn/ui, deployed on
 Vercel from `master` (decisions 001, 003, 009).
 
+No one really used the app before the 2026 migration (the user, 2026-11-29): don't add work for old
+installs or old stored data.
+
 ## How the user works
 
 - **Commit and push everything** to `master`, one change at a time, after `pnpm check` and the

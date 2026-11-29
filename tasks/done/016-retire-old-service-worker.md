@@ -1,8 +1,7 @@
 ---
 title: Get returning visitors off the 2020 app's service worker
 area: release
-priority: high
-blocked: a decision on shipping a self-removing service worker (see decisions 004 and 014)
+priority: low
 ---
 
 The 2020 app registered a service worker that serves `index.html` and its scripts from its own
@@ -43,3 +42,9 @@ names redirect (decision 011), and a worker's update check doesn't follow redire
 
 - `node tools/sw_upgrade.mjs` says "Upgraded to the current app"
 - The decision is recorded, and `/service-worker.js` is served in production
+
+## Outcome
+
+2026-11-29: closed without building it. The user: no one really used the app before, so there are
+no installed workers worth reaching. `tools/sw_upgrade.mjs` was removed with it (it is in commit
+`58261fb`). No app code changed; decision 004 stands.
