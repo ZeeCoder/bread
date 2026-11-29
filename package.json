@@ -46,7 +46,7 @@
     "pre-commit": "pnpm format:check && pnpm lint"
   },
   "engines": {
-    "node": ">=22.12"
+    "node": "26.x"
   },
   "packageManager": "pnpm@12.23.0"
 }
