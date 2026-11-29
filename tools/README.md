@@ -1,0 +1,84 @@
+# Tools
+
+How to run, check, test and release the app, and the scripts in this folder.
+
+## Setup
+
+Node 26 and pnpm 12 (decision 010). With nvm:
+
+```bash
+nvm install && nvm use                         # reads .nvmrc
+npm i -g corepack && corepack enable pnpm      # Node 25+ no longer bundles corepack
+pnpm install
+pnpm exec playwright install chromium          # once, for the e2e tests
+```
+
+`pnpm install` also installs the pre-commit hook (simple-git-hooks), which runs
+`pnpm format:check && pnpm lint`.
+
+## Everyday commands
+
+```bash
+pnpm dev            # dev server with hot reload, http://localhost:5173
+pnpm format         # oxfmt, writes
+pnpm check          # oxfmt --check, oxlint, tsc --noEmit
+pnpm build          # tsc, then vite build into dist/
+pnpm preview        # serve dist/
+```
+
+## End-to-end tests
+
+`pnpm test:e2e` runs Playwright (`playwright.config.ts`) headless: it builds the app, serves it with
+`vite preview` on port 4173, and runs `e2e/` in two projects, `desktop` (Desktop Chrome) and
+`mobile` (Pixel 7, touch).
+
+- `e2e/calculator.spec.ts`: the default recipe's totals, editing, the starter split, multiplying,
+  removing and adding flour, the language toggle and that it survives a reload
+- `e2e/mobile.spec.ts`: phone layout at 320 px (decision 008), `mobile` project only: tap targets of
+  at least 44 px, inputs that don't clip their value, labels on one line, the sticky summary staying
+  in view, no horizontal overflow
+- `e2e/screenshots.spec.ts`: not a check; see Screenshots
+
+`PW_BASE_URL=https://... pnpm exec playwright test e2e/calculator.spec.ts e2e/mobile.spec.ts` runs
+the checks against a deployment instead (a Vercel preview or production) and skips the local build.
+
+If the web server fails with "Found another Vite preview process", an earlier `vite preview` is
+still running: stop that process (find it with `pgrep -af 'vite preview'`), not every node process.
+
+Failures keep a trace, a screenshot and a video in `test-results/` (git-ignored).
+
+## Screenshots
+
+`pnpm screenshots` walks through the app (default recipe, editing water, doubling, swapping a flour,
+Hungarian) and writes PNGs and `walkthrough.webm` to `e2e/artifacts/desktop/` and
+`e2e/artifacts/mobile/` (git-ignored). Send them to the user with SendUserFile.
+
+Playwright's full-page screenshots show the sticky summary where it sits in the page, not pinned to
+the bottom of the screen; `e2e/mobile.spec.ts` checks the pinning.
+
+## Release
+
+Vercel project `bread`, team _Viktor Hubert's projects_ (`viktor-huberts-projects`), Git-connected
+to `ZeeCoder/bread`.
+
+- **Pushing `master` deploys production**, served at <https://sourdough.vercel.app> and
+  <https://kenyer.vercel.app> (project domains, decision 011) and
+  <https://bread-viktor-huberts-projects.vercel.app>. Other branches get preview deployments
+- Build settings are in `vercel.json` (Vite preset, `pnpm install --frozen-lockfile`, `pnpm build`,
+  `dist/`). Node comes from `engines.node`; pnpm from `packageManager`, because the project has
+  `ENABLE_EXPERIMENTAL_COREPACK=1` (decision 010)
+- The Vercel CLI isn't installed; run it with `pnpm dlx vercel@latest ... --scope
+  viktor-huberts-projects` (the login is in `~/.local/share/com.vercel.cli/`). Useful:
+  `ls bread` (deployments), `project inspect bread`, `inspect <url> --logs`,
+  `env ls --project bread`, `api /v9/projects/bread` (raw settings)
+- To try a change on Vercel without touching production: `pnpm dlx vercel@latest deploy --yes
+  --project bread --scope viktor-huberts-projects` makes a preview deployment from the working tree
+  (it links the folder in `.vercel/`, git-ignored), then run the e2e checks against its URL
+- After a production deploy, check it: `PW_BASE_URL=https://sourdough.vercel.app pnpm exec
+  playwright test e2e/calculator.spec.ts e2e/mobile.spec.ts`
+
+## Task board
+
+`python3 tools/task_board.py` writes `build/task-board.html` (git-ignored): the tasks in
+[`tasks/`](../tasks/README.md) as a read-only kanban board. Click a card to read the whole task;
+filter by area.

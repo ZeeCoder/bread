@@ -1,0 +1,63 @@
+# Agent notes
+
+The app: _Sourdough_, a bread ingredients calculator. You enter the weights of a recipe (starter,
+flours, salt, water); it shows each ingredient's baker's percentage, the running scale weight, the
+total flour and water, and the hydration, and scales the recipe up or down. English and Hungarian.
+It's a client-only single page: Vite, React 19, TypeScript, Tailwind CSS 4 and shadcn/ui, deployed on
+Vercel from `master` (decisions 001, 003, 009).
+
+## How the user works
+
+- **Commit and push everything** to `master`, one change at a time, after `pnpm check` and the
+  Playwright suite pass. Pushing `master` deploys production (Release in
+  [`tools/README.md`](tools/README.md)). Other sessions may share this checkout, so stage explicit
+  paths and leave what isn't yours
+- **Do the checks yourself**, in headless Playwright, before reporting: the user reviews through git
+  and the live site, and can revert
+- **Show visible changes** with a screenshot or a recording (`pnpm screenshots`), phone and
+  desktop, unless trivial. The user is often on Remote Control: send files with SendUserFile, and
+  give the full answer in the closing message
+- **Phones first**: the app is mostly used on a phone. Every change keeps the phone layout rules
+  of decision 008, and `e2e/mobile.spec.ts` must pass
+- **Keys** (Vercel tokens and the like) stay out of the repo and out of messages
+- **One session per task, and leave no knowledge behind**: before finishing, write what you found
+  into the task's file or the docs, and move reusable scripts to `tools/`, documented in
+  [`tools/README.md`](tools/README.md)
+
+## Decisions
+
+Whenever the user makes an explicit decision (picks between options, sets a style or wording rule,
+approves a deviation from a rule), record it in [`docs/decisions/`](docs/decisions/README.md) in the
+same change that applies it: a new numbered file and a line in the index. When a decision changes
+an earlier one, add a new entry that supersedes it instead of editing the old one.
+
+Before proposing a change, check the existing decisions, and don't ask again about something
+already decided there.
+
+## Where things are
+
+- [`tasks/README.md`](tasks/README.md): the task system (what to do)
+- [`tools/README.md`](tools/README.md): running, checking and testing the app, screenshots,
+  releasing on Vercel, the task board
+- [`docs/decisions/`](docs/decisions/README.md): what was decided and why
+- `src/Calculator/`: the calculator. `recipeReducer.ts` holds the recipe state and the scaling
+  rules, `Calculator.tsx` the maths shown on screen, `IngredientRow.tsx` one ingredient's row
+- `src/DefaultRecipe.ts`: the recipe the app opens with. `e2e/calculator.spec.ts` checks its totals
+- `src/translations.ts`: every UI string, English and Hungarian. Add both when adding text
+- `src/components/ui/`: shadcn/ui components, generated (`pnpm dlx shadcn@latest add ...`). Keep
+  edits there small; oxlint skips the folder
+- `src/index.css`: the Tailwind theme. Colours are CSS variables (`--flour`, `--water`, `--add`,
+  `--multiply`, ...) mapped to Tailwind classes (`bg-flour`, ...)
+
+## Working with the code
+
+- Node 26 and pnpm 12, pinned in `package.json` (`engines`, `packageManager`) and `.nvmrc`
+  (decision 010). Use `pnpm`, never npm or yarn
+- `pnpm check` runs oxfmt, oxlint and `tsc`; the pre-commit hook (simple-git-hooks) runs the first
+  two. Run `pnpm format` rather than formatting by hand
+- Imports from `src/` use the `@/` alias
+- React 19 style: `use(Context)`, `<Context value>`, no `forwardRef` in new code, no prop-types
+  (decision 007)
+- Ingredient weights are whole grams. The starter is half flour, half water: its flour is rounded
+  down and its water up (`recipeReducer.ts`), so totals stay whole
+- The only thing the app stores is the language, in `localStorage` (decision 005)

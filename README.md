@@ -19,19 +19,8 @@ First time running Playwright: `pnpm exec playwright install chromium`.
 Set `PW_BASE_URL` to run the e2e suite against another deployment, such as a
 Vercel preview.
 
-## todo
+## Working on it
 
-- Rework the underlying ingredient type, to be more generic. Investigate what is
-  counted towards hydration, like adding egg, potato etc, instead of having fixed
-  flour-, water- and salt weights.
-- Handle starter hydrations other than 100%
-- A way to change flour labels
-- Login to store recipes in the cloud (firebase?)
-- Setting the default recipe
-- Share recipes button
-- Add drag and drop reordering for ingredients
-- Add analytics:
-  - track installed app version usage
-  - track the size of the userbase
-  - track usage frequency
-  - GDPR!
+The task list is in [`tasks/`](tasks/README.md), decisions in
+[`docs/decisions/`](docs/decisions/README.md), and instructions for coding agents in
+[`AGENTS.md`](AGENTS.md). [`tools/README.md`](tools/README.md) covers testing and releasing.
