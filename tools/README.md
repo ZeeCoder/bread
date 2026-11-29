@@ -21,10 +21,14 @@ pnpm exec playwright install chromium          # once, for the e2e tests
 ```bash
 pnpm dev            # dev server with hot reload, http://localhost:5173
 pnpm format         # oxfmt, writes
-pnpm check          # oxfmt --check, oxlint (warnings fail), tsc --noEmit
+pnpm check          # oxfmt --check, oxlint (warnings fail), tsc
 pnpm build          # tsc, then vite build into dist/
 pnpm preview        # serve dist/
 ```
+
+TypeScript has two configs, so that browser code can't use Node by mistake (decision 019):
+`tsconfig.app.json` for `src/`, without the Node types, and `tsconfig.node.json` for `e2e/` and the
+tool configs, with them. `tsconfig.json` only points editors at the two.
 
 ## End-to-end tests
 
