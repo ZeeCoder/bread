@@ -89,7 +89,8 @@ const Calculator = ({ recipe: loadedRecipe }: { recipe: Recipe }) => {
   return (
     // overflow-clip (not hidden) so the sticky summary still sticks to the viewport.
     <div className="overflow-clip bg-black/10 sm:rounded-lg">
-      <div>
+      {/* The rows share these columns. The outer ones include a row's side padding. */}
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_3.375rem] gap-x-3 sm:grid-cols-[7.625rem_minmax(0,1fr)_auto_auto_3.375rem] sm:gap-x-4">
         {ingredients.map((ingredient, index) => {
           const weight = getIngredientWeight(ingredient);
           const label = ingredient.translateLabel ? trans[ingredient.label] : ingredient.label;

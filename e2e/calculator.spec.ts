@@ -79,6 +79,27 @@ test("added flours are edited and removed independently", async ({ page }) => {
   await expect(page.getByTestId("flour-total")).toHaveText("Flour: 625g");
 });
 
+test("ingredient rows line up", async ({ page }) => {
+  // A long weight in one row must not shift its columns away from the others.
+  await page.getByLabel("Water", { exact: true }).fill("99999");
+
+  const edges = (selector: string) =>
+    page.locator(`[data-testid=ingredient] ${selector}`).evaluateAll((elements) => {
+      const boxes = elements.map((element) => element.getBoundingClientRect());
+      return {
+        left: [...new Set(boxes.map((box) => Math.round(box.left)))],
+        right: [...new Set(boxes.map((box) => Math.round(box.right)))],
+      };
+    });
+
+  const inputs = await edges("input");
+  expect(inputs.left).toHaveLength(1);
+  expect(inputs.right).toHaveLength(1);
+  expect((await edges("[data-testid=scale-weight]")).right).toHaveLength(1);
+  expect((await edges("[data-testid=percentage]")).right).toHaveLength(1);
+  expect((await edges("button")).left).toHaveLength(1);
+});
+
 test("language toggle translates and persists across reloads", async ({ page }) => {
   await page.getByRole("button", { name: "Switch language to HU" }).click();
 
