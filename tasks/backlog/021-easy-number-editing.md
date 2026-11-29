@@ -10,16 +10,16 @@ precise inputs via keyboard as well."
 
 ## Context
 
-- The only number inputs today are the ingredient weights: `src/Calculator/IngredientRow.tsx`, a
-  `type="number"` field that selects its content on focus. `Calculator.tsx` cleans the value and
-  `recipeReducer.ts` holds the state
+- The only number inputs today are the ingredient weights: `src/calculator/ingredient-row.tsx`, a
+  `type="number"` field that selects its content on focus. `parseWeight`
+  (`src/recipe/recipe.ts`) cleans the value and `src/recipe/reducer.ts` changes the recipe
 - The shape asked for: editing a number opens something like a modal, with a slider that keeps
   moving after a flick (momentum), and a way to type the exact value on the keyboard. The modal is
   an example ("like"), so show a prototype and let the user pick; the picks become decisions
 - To settle with the prototype: the slider's range and step (salt is around 15 g, flour several
   hundred, and multiplying has no upper limit), and whether the editor shows the hydration and the
   baker's percentage changing live
-- Weights stay whole grams, and the starter stays half flour, half water (`recipeReducer.ts`)
+- Weights stay whole grams, and the starter stays half flour, half water (`splitWeight`)
 - Keep the phone rules of decision 008 (44 px targets, 320 px wide). `e2e/mobile.spec.ts` checks
   that the hydration summary stays visible while editing, and the phone keyboard takes half the
   screen

@@ -4,8 +4,8 @@ area: calculator
 priority: normal
 ---
 
-The starter is always split half flour, half water (`recipeReducer.ts`, `Calculator.tsx`). Let the
-user set the starter's hydration.
+The starter is always split half flour, half water (`splitWeight` in `src/recipe/recipe.ts`). Let
+the user set the starter's hydration.
 
 ## Done when
 

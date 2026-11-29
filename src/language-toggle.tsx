@@ -2,7 +2,7 @@ import { use } from "react";
 import { Button } from "@/components/ui/button";
 import { LanguageContext } from "@/language-context";
 
-const Lang = () => {
+const LanguageToggle = () => {
   const { language, changeLanguage } = use(LanguageContext);
   const next = language === "en" ? "hu" : "en";
 
@@ -18,4 +18,4 @@ const Lang = () => {
   );
 };
 
-export default Lang;
+export default LanguageToggle;

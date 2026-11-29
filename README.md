@@ -9,7 +9,7 @@ Requires Node 26 (`nvm use` reads `.nvmrc`) and pnpm via corepack (`npm i -g cor
 ```bash
 pnpm install
 pnpm dev            # dev server
-pnpm check          # oxfmt check, oxlint, typecheck
+pnpm check          # oxfmt check, oxlint, typecheck, unit tests
 pnpm build          # production build into dist/
 pnpm test:e2e       # Playwright tests against the production build
 pnpm screenshots    # screenshots + video walkthrough into e2e/artifacts/

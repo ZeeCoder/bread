@@ -1,14 +1,15 @@
-import { useId, type ChangeEvent } from "react";
+import { useId } from "react";
 import { Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { parseWeight } from "@/recipe/recipe";
 
 type Props = {
   label: string;
   weight: number;
   scaleWeight: number;
   percentage: string;
-  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  onChange: (weight: number) => void;
   onRemove?: () => void;
 };
 
@@ -18,7 +19,7 @@ type Props = {
  *   [input   ] [scale / %] [−]
  * From `sm` up: one table-like line, as in the original design.
  *   [input] [label] [scale (%)] [−]
- * The columns belong to the parent grid (`Calculator.tsx`), so rows line up with each other.
+ * The columns belong to the parent grid (`calculator.tsx`), so rows line up with each other.
  */
 const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRemove }: Props) => {
   const id = useId();
@@ -38,7 +39,7 @@ const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRem
         enterKeyHint="done"
         min={0}
         value={weight || ""}
-        onChange={onChange}
+        onChange={(event) => onChange(parseWeight(event.target.value))}
         onFocus={(event) => event.currentTarget.select()}
         className="h-11 border-none bg-white/40 text-xl shadow-none [grid-area:input] md:text-xl"
       />

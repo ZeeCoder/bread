@@ -44,9 +44,13 @@ already decided there.
 - [`tools/README.md`](tools/README.md): running, checking and testing the app, screenshots,
   releasing on Vercel, the task board
 - [`docs/decisions/`](docs/decisions/README.md): what was decided and why
-- `src/Calculator/`: the calculator. `recipeReducer.ts` holds the recipe state and the scaling
-  rules, `Calculator.tsx` the maths shown on screen, `IngredientRow.tsx` one ingredient's row
-- `src/DefaultRecipe.ts`: the recipe the app opens with. `e2e/calculator.spec.ts` checks its totals
+- `src/recipe/`: the recipe, with no React in it. `recipe.ts` says what an ingredient is, how its
+  weight splits into flour, water and salt, and does the maths shown on screen; `reducer.ts` holds
+  the changes to a recipe (set a weight, add or remove a flour, multiply); `default-recipe.ts` is
+  the recipe the app opens with (`e2e/calculator.spec.ts` checks its totals). Unit tests sit beside
+  them
+- `src/calculator/`: the calculator's components. `calculator.tsx` the screen, `ingredient-row.tsx`
+  one ingredient's row
 - `src/translations.ts`: every UI string, English and Hungarian. Add both when adding text
 - `src/components/ui/`: shadcn/ui components, generated (`pnpm dlx shadcn@latest add ...`). Keep
   edits there small; oxlint skips the folder
@@ -57,11 +61,13 @@ already decided there.
 
 - Node 26 and pnpm 12, pinned in `package.json` (`engines`, `packageManager`) and `.nvmrc`
   (decision 010). Use `pnpm`, never npm or yarn
-- `pnpm check` runs oxfmt, oxlint and `tsc`; the pre-commit hook (simple-git-hooks) runs the first
-  two. Run `pnpm format` rather than formatting by hand
+- `pnpm check` runs oxfmt, oxlint, `tsc` and the unit tests (Vitest, `src/**/*.test.ts`); the
+  pre-commit hook (simple-git-hooks) runs the first two. Run `pnpm format` rather than formatting
+  by hand
+- File and folder names are `kebab-case`, as shadcn/ui generates them
 - Imports from `src/` use the `@/` alias
 - React 19 style: `use(Context)`, `<Context value>`, no `forwardRef` in new code, no prop-types
   (decision 007)
-- Ingredient weights are whole grams. The starter is half flour, half water: its flour is rounded
-  down and its water up (`recipeReducer.ts`), so totals stay whole
+- Ingredient weights are whole grams. The starter is half flour, half water, and an odd gram counts
+  as water (`splitWeight`), so totals stay whole
 - The only thing the app stores is the language, in `localStorage` (decision 005)

@@ -4,7 +4,8 @@ area: ui
 priority: normal
 ---
 
-Ingredients have an `order` but can't be moved. Add drag and drop reordering that works with touch.
+Ingredients are weighed in the order of the recipe's array (`src/recipe/recipe.ts`) and can't be
+moved. Add drag and drop reordering that works with touch.
 
 ## Done when
 

@@ -21,7 +21,8 @@ pnpm exec playwright install chromium          # once, for the e2e tests
 ```bash
 pnpm dev            # dev server with hot reload, http://localhost:5173
 pnpm format         # oxfmt, writes
-pnpm check          # oxfmt --check, oxlint (warnings fail), tsc
+pnpm test           # the unit tests (Vitest), src/**/*.test.ts
+pnpm check          # oxfmt --check, oxlint (warnings fail), tsc, pnpm test
 pnpm build          # tsc, then vite build into dist/
 pnpm preview        # serve dist/
 ```

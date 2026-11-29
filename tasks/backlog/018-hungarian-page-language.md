@@ -10,10 +10,10 @@ In Hungarian the page still says it is English.
 
 Found 2026-11-29:
 
-- `<html lang="en">` (`index.html`) never changes with the language (`LanguageProvider.tsx`), so
+- `<html lang="en">` (`index.html`) never changes with the language (`language-provider.tsx`), so
   screen readers pronounce Hungarian as English and browsers may offer to translate it
-- `aria-label`s are English only: "Switch language to …" (`Lang.tsx`), "Remove …"
-  (`IngredientRow.tsx`), "Multiply by …" (`Calculator.tsx`), giving "Remove Rozsliszt"
+- `aria-label`s are English only: "Switch language to …" (`language-toggle.tsx`), "Remove …"
+  (`ingredient-row.tsx`), "Multiply by …" (`calculator.tsx`), giving "Remove Rozsliszt"
 - `translations.ts` is typed `Record<string, Record<string, string>>`, so a mistyped or missing
   key renders as nothing and `tsc` doesn't notice
 

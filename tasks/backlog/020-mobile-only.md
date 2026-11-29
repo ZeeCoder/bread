@@ -12,8 +12,8 @@ The user asked for the app to be mobile-only. Today it is phones first, with a s
 - Not settled: what a wide screen gets. The simplest reading is one layout, the phone one, in a
   narrow centred column; the other is a "open this on your phone" screen. Ask the user before
   building, and record the pick as a decision that supersedes the `sm` part of decision 008
-- The wider layout is the `sm:` classes in `src/App/App.tsx`, `src/Calculator/Calculator.tsx`
-  (button row, rounded card, summary that stops sticking) and `src/Calculator/IngredientRow.tsx`
+- The wider layout is the `sm:` classes in `src/app.tsx`, `src/calculator/calculator.tsx`
+  (button row, rounded card, summary that stops sticking) and `src/calculator/ingredient-row.tsx`
   (one-line rows). `md:text-sm` in the generated `src/components/ui/input.tsx` is already
   overridden on the ingredient inputs
 - Tests and tooling assume two layouts: the `desktop` and `mobile` projects in

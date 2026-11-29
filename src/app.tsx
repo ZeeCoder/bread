@@ -1,7 +1,6 @@
 import { use } from "react";
-import Lang from "@/Lang/Lang";
-import Calculator from "@/Calculator/Calculator";
-import { DefaultRecipe } from "@/DefaultRecipe";
+import LanguageToggle from "@/language-toggle";
+import Calculator from "@/calculator/calculator";
 import { LanguageContext } from "@/language-context";
 import { Button } from "@/components/ui/button";
 
@@ -12,9 +11,9 @@ const App = () => {
     <div className="relative pt-[max(0.75rem,env(safe-area-inset-top))] pr-[env(safe-area-inset-right)] pb-5 pl-[env(safe-area-inset-left)] sm:pt-8">
       <main className="mx-auto max-w-[600px]">
         <div className="mb-3 flex justify-end px-2.5 sm:mb-5 sm:px-0">
-          <Lang />
+          <LanguageToggle />
         </div>
-        <Calculator key={DefaultRecipe.id} recipe={DefaultRecipe} />
+        <Calculator />
       </main>
 
       <footer className="text-center">
