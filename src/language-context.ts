@@ -1,4 +1,4 @@
-import React from "react";
+import { createContext } from "react";
 
 export type LanguageContextValue = {
   language: string;
@@ -6,4 +6,4 @@ export type LanguageContextValue = {
   trans: Record<string, string>;
 };
 
-export const LanguageContext = React.createContext({} as LanguageContextValue);
+export const LanguageContext = createContext({} as LanguageContextValue);

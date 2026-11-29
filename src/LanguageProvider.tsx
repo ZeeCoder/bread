@@ -1,23 +1,18 @@
-import React, {
-  useState,
-  useEffect,
-  useMemo,
-  useCallback,
-  ReactNode,
-} from "react";
-import localforage from "localforage";
-import { LanguageContext, LanguageContextValue } from "./language-context";
-import translations from "./translations";
+import { useState, useMemo, useCallback, type ReactNode } from "react";
+import { LanguageContext, type LanguageContextValue } from "@/language-context";
+import translations from "@/translations";
 
-const getCurrentLanguage = async (): Promise<string> => {
+const STORAGE_KEY = "language";
+
+const getInitialLanguage = (): string => {
   try {
-    const language = await localforage.getItem<string>("language");
+    const stored = localStorage.getItem(STORAGE_KEY);
 
-    if (language) {
-      return language;
+    if (stored && stored in translations) {
+      return stored;
     }
   } catch (error) {
-    console.error(`Failed to fetch language stored: ${error}.`);
+    console.error(`Failed to read stored language: ${error}.`);
   }
 
   return navigator.language.includes("en") ? "en" : "hu";
@@ -28,47 +23,24 @@ type Props = {
 };
 
 const LanguageProvider = ({ children }: Props) => {
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState(getInitialLanguage);
   const trans = translations[language];
 
   const changeLanguage = useCallback((lang: string): void => {
     setLanguage(lang);
-    localforage.setItem("language", lang).catch((error) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch (error) {
       console.error(`Failed to save language selection: ${error}.`);
-    });
+    }
   }, []);
 
   const context = useMemo<LanguageContextValue>(
-    () => ({
-      trans,
-      language,
-      changeLanguage,
-    }),
-    [language, trans, changeLanguage]
+    () => ({ trans, language, changeLanguage }),
+    [language, trans, changeLanguage],
   );
 
-  useEffect(() => {
-    let ignore = false;
-    getCurrentLanguage().then((lang) => {
-      if (!ignore) {
-        setLanguage(lang);
-      }
-    });
-
-    return () => {
-      ignore = true;
-    };
-  }, []);
-
-  if (!language) {
-    return null;
-  }
-
-  return (
-    <LanguageContext.Provider value={context}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  return <LanguageContext value={context}>{children}</LanguageContext>;
 };
 
 export default LanguageProvider;

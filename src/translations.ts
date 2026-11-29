@@ -16,7 +16,7 @@ const translations: Record<string, Record<string, string>> = {
     hideAddToHome: "Hide",
     appInstalled: "This app is now available offline.",
     appUpdated:
-      "A new app version was installed. Close all running instances and reopen the app to receive it."
+      "A new app version was installed. Close all running instances and reopen the app to receive it.",
   },
   hu: {
     addFlour: "Több Liszt",
@@ -35,8 +35,8 @@ const translations: Record<string, Record<string, string>> = {
     hideAddToHome: "Elrejtés",
     appInstalled: "Az app offline is elérhetővé vált.",
     appUpdated:
-      "Új verzió lett telepítve. A megtekintéshez zárd be az összes futó példányt, majd indítsd újra az appot."
-  }
+      "Új verzió lett telepítve. A megtekintéshez zárd be az összes futó példányt, majd indítsd újra az appot.",
+  },
 };
 
 export default translations;

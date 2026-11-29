@@ -1,32 +1,21 @@
-import React, { useContext } from "react";
-import styled from "@emotion/styled/macro";
-import { LanguageContext } from "../language-context";
-
-const StyledLang = styled("div")`
-  font-size: 20px;
-  font-weight: bold;
-  text-transform: uppercase;
-  cursor: pointer;
-  background: green;
-  color: white;
-  padding: 0 10px;
-  border-radius: 4px;
-  line-height: 40px;
-  width: 30px;
-`;
+import { use } from "react";
+import { Button } from "@/components/ui/button";
+import { LanguageContext } from "@/language-context";
 
 const Lang = () => {
-  const { language, changeLanguage } = useContext(LanguageContext);
+  const { language, changeLanguage } = use(LanguageContext);
+  const next = language === "en" ? "hu" : "en";
 
-  const handleClick = () => {
-    if (language === "en") {
-      changeLanguage("hu");
-    } else {
-      changeLanguage("en");
-    }
-  };
-
-  return <StyledLang onClick={handleClick}>{language}</StyledLang>;
+  return (
+    <Button
+      size="icon-lg"
+      className="size-11 bg-add text-base font-bold uppercase text-white hover:bg-add/90"
+      aria-label={`Switch language to ${next.toUpperCase()}`}
+      onClick={() => changeLanguage(next)}
+    >
+      {language}
+    </Button>
+  );
 };
 
 export default Lang;

@@ -1,0 +1,68 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Warm "sourdough" palette, kept close to the original app colours. */
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.86 0.06 50); /* #f0c5ad */
+  --foreground: oklch(0.24 0.03 45);
+  --card: oklch(0.9 0.045 52);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.46 0.06 45); /* #86604a */
+  --primary-foreground: oklch(0.98 0.01 60);
+  --secondary: oklch(0.8 0.055 50);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.82 0.05 50);
+  --muted-foreground: oklch(0.45 0.04 45);
+  --accent: oklch(0.8 0.06 50);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.56 0.2 27);
+  --border: oklch(0.76 0.05 48);
+  --input: oklch(0.74 0.05 48);
+  --ring: oklch(0.46 0.06 45);
+
+  --flour: oklch(0.83 0.09 75); /* #e8bf84 */
+  --water: oklch(0.67 0.13 255); /* #669be8 */
+  --add: oklch(0.55 0.14 150);
+  --multiply: oklch(0.64 0.13 252);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-flour: var(--flour);
+  --color-water: var(--water);
+  --color-add: var(--add);
+  --color-multiply: var(--multiply);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 1.2.0
+
+- Migrated from Create React App to Vite, React 19 and TypeScript 7.
+- Restyled with Tailwind CSS and shadcn/ui, keeping the original layout.
+- Switched from Yarn to pnpm, and from Prettier/Husky to oxfmt, oxlint and simple-git-hooks.
+- Removed offline (PWA) support and the service worker.
+- The language choice is now stored in localStorage.
+- Added Playwright end-to-end tests.
+
 ## 1.1.11
 
 - Refactored in TypeScript and Emotion.

@@ -1,88 +1,38 @@
-import React, { useContext } from "react";
-import Lang from "../Lang/Lang";
-import { LanguageContext } from "../language-context";
-import PackageJSON from "../../package.json";
-import Calculator from "../Calculator/Calculator";
-import { DefaultRecipe } from "../DefaultRecipe";
-import SW from "../ServiceWorker/SW";
-import styled from "@emotion/styled/macro";
-
-const { version } = PackageJSON;
-
-const UIRoot = styled.div`
-  position: relative;
-  font-family: sans-serif;
-  padding: 30px 0 20px;
-`;
-
-const UIApp = styled.div`
-  max-width: 600px;
-  margin: 0 auto;
-`;
-
-const UIAppTitleRow = styled.div`
-  margin: 0 0 20px;
-  padding: 0 10px;
-  text-align: right;
-
-  @media (min-width: 620px) {
-    padding: 0;
-  }
-`;
-
-const UIContactTitle = styled.h2`
-  text-align: center;
-  margin: 40px 0 5px;
-  font-size: 20px;
-`;
-
-const UIContacts = styled.div`
-  text-align: center;
-`;
-
-const UIContactButton = styled.a`
-  display: inline-block;
-  margin: 10px;
-  font-weight: bold;
-  color: black;
-  text-decoration: none;
-`;
-
-const UIVersion = styled.div`
-  text-align: center;
-  opacity: 0.4;
-  color: #444;
-  margin-top: 10px;
-`;
+import { use } from "react";
+import { version } from "../../package.json";
+import Lang from "@/Lang/Lang";
+import Calculator from "@/Calculator/Calculator";
+import { DefaultRecipe } from "@/DefaultRecipe";
+import { LanguageContext } from "@/language-context";
+import { Button } from "@/components/ui/button";
 
 const App = () => {
-  const { trans } = useContext(LanguageContext);
+  const { trans } = use(LanguageContext);
 
   return (
-    <UIRoot>
-      <SW />
-      <UIApp>
-        <UIAppTitleRow>
+    <div className="relative pt-[max(0.75rem,env(safe-area-inset-top))] pr-[env(safe-area-inset-right)] pb-5 pl-[env(safe-area-inset-left)] sm:pt-8">
+      <main className="mx-auto max-w-[600px]">
+        <div className="mb-3 flex justify-end px-2.5 sm:mb-5 sm:px-0">
           <Lang />
-        </UIAppTitleRow>
-        <Calculator recipe={DefaultRecipe} />
-      </UIApp>
+        </div>
+        <Calculator key={DefaultRecipe.id} recipe={DefaultRecipe} />
+      </main>
 
-      <UIContactTitle>{trans.contact}</UIContactTitle>
-      <UIContacts>
-        <UIContactButton href="mailto:contact@hubertviktor.com">
-          E-mail
-        </UIContactButton>
-        <UIContactButton
-          href="https://twitter.com/zeecoder"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          Twitter
-        </UIContactButton>
-      </UIContacts>
-      <UIVersion>v{version}</UIVersion>
-    </UIRoot>
+      <footer className="text-center">
+        <h2 className="mt-10 mb-1 text-xl font-bold">{trans.contact}</h2>
+        <div className="flex justify-center gap-2">
+          <Button variant="link" className="h-11 font-bold text-foreground" asChild>
+            <a href="mailto:contact@hubertviktor.com">E-mail</a>
+          </Button>
+          <Button variant="link" className="h-11 font-bold text-foreground" asChild>
+            <a href="https://twitter.com/zeecoder" rel="noopener noreferrer" target="_blank">
+              Twitter
+            </a>
+          </Button>
+        </div>
+        <div className="mt-2.5 text-sm text-muted-foreground opacity-70">v{version}</div>
+      </footer>
+    </div>
   );
 };
 

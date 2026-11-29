@@ -1,5 +1,24 @@
 # Bread Ingredients Calculator
 
+Vite + React + Tailwind CSS + shadcn/ui, deployed on Vercel.
+
+## Development
+
+Requires Node 22.12+ and pnpm (`corepack enable pnpm`).
+
+```bash
+pnpm install
+pnpm dev            # dev server
+pnpm check          # oxfmt check, oxlint, typecheck
+pnpm build          # production build into dist/
+pnpm test:e2e       # Playwright tests against the production build
+pnpm screenshots    # screenshots + video walkthrough into e2e/artifacts/
+```
+
+First time running Playwright: `pnpm exec playwright install chromium`.
+Set `PW_BASE_URL` to run the e2e suite against another deployment, such as a
+Vercel preview.
+
 ## todo
 
 - Rework the underlying ingredient type, to be more generic. Investigate what is
