@@ -1,8 +1,15 @@
-// What runs in Node: the e2e tests and the tool configs. Same options, plus the Node types.
+// What runs in Node: the tests and the tool configs. Same options, plus the Node types.
 {
   "extends": "./tsconfig.app.json",
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["e2e", "vite.config.ts", "playwright.config.ts"]
+  "include": [
+    "e2e",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "vite.config.ts",
+    "playwright.config.ts"
+  ],
+  "exclude": []
 }

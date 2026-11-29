@@ -27,8 +27,10 @@ pnpm preview        # serve dist/
 ```
 
 TypeScript has two configs, so that browser code can't use Node by mistake (decision 019):
-`tsconfig.app.json` for `src/`, without the Node types, and `tsconfig.node.json` for `e2e/` and the
-tool configs, with them. `tsconfig.json` only points editors at the two.
+`tsconfig.app.json` for `src/`, without the Node types, and `tsconfig.node.json` for the tests
+(`e2e/`, `src/**/*.test.ts`) and the tool configs, with them. `tsconfig.json` only points editors at
+the two. A dependency can pull the Node types into `src/` without saying so; `src/no-node-types.ts`
+then fails the check.
 
 ## End-to-end tests
 
