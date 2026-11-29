@@ -39,4 +39,17 @@ describe("recipeReducer", () => {
 
     expect(weights(recipe)).toEqual([300, 750, 150, 150, 30, 720]);
   });
+
+  test.each([[[0.5, 2]], [[0.25, 2, 2]], [[1.5, 0.5, 0.25, 2, 2, 2, 0.5, 0.25, 2, 2]]])(
+    "keeps the weights exact across multiplying by %j",
+    (multipliers) => {
+      const recipe = multipliers.reduce(
+        (scaled, multiplier) => recipeReducer(scaled, { type: "multiply", multiplier }),
+        defaultRecipe,
+      );
+      const product = multipliers.reduce((total, multiplier) => total * multiplier, 1);
+
+      expect(weights(recipe)).toEqual(weights(defaultRecipe).map((weight) => weight * product));
+    },
+  );
 });

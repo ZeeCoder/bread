@@ -68,6 +68,6 @@ already decided there.
 - Imports from `src/` use the `@/` alias
 - React 19 style: `use(Context)`, `<Context value>`, no `forwardRef` in new code, no prop-types
   (decision 007)
-- Ingredient weights are whole grams. The starter is half flour, half water, and an odd gram counts
-  as water (`splitWeight`), so totals stay whole
+- Weights are kept exact, so scaling can be undone, and shown in whole grams (`summarizeRecipe`).
+  The starter is half flour, half water; in the totals its odd gram counts as water
 - The only thing the app stores is the language, in `localStorage` (decision 005)

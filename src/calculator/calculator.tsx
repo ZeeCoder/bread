@@ -24,14 +24,14 @@ const Calculator = () => {
     <div className="overflow-clip bg-black/10 sm:rounded-lg">
       {/* The rows share these columns. The outer ones include a row's side padding. */}
       <div className="grid grid-cols-[minmax(0,1fr)_auto_3.375rem] gap-x-3 sm:grid-cols-[7.625rem_minmax(0,1fr)_auto_auto_3.375rem] sm:gap-x-4">
-        {rows.map(({ ingredient: { id, type, label, weight }, scaleWeight, percentage }) => (
+        {rows.map(({ ingredient: { id, type, label }, grams, scaleWeight, percentage }) => (
           <IngredientRow
             key={id}
             label={trans[label]}
-            weight={weight}
+            weight={grams}
             scaleWeight={scaleWeight}
             percentage={percentage === null ? "–" : `${percentage.toFixed(2)}%`}
-            onChange={(grams) => dispatch({ type: "setWeight", id, weight: grams })}
+            onChange={(weight) => dispatch({ type: "setWeight", id, weight })}
             onRemove={
               // Only flours can be removed.
               type === "flour" ? () => dispatch({ type: "removeIngredient", id }) : undefined

@@ -8,7 +8,10 @@ export type Ingredient = {
   type: IngredientType;
   /** A key in `translations.ts`. */
   label: string;
-  /** What goes on the scale, in whole grams. */
+  /**
+   * Grams, kept exact so that scaling can be undone: a multiplier can leave a fraction.
+   * Shown, and weighed, as whole grams.
+   */
   weight: number;
 };
 
@@ -19,14 +22,11 @@ export type Parts = { flour: number; water: number; salt: number };
 
 const NOTHING: Parts = { flour: 0, water: 0, salt: 0 };
 
-/** How much flour, water and salt an ingredient brings, in whole grams adding up to its weight. */
+/** How much flour, water and salt an ingredient brings, adding up to its weight. */
 export const splitWeight = ({ type, weight }: Pick<Ingredient, "type" | "weight">): Parts => {
   switch (type) {
-    case "starter": {
-      // Half flour, half water; an odd gram counts as water.
-      const flour = Math.floor(weight / 2);
-      return { ...NOTHING, flour, water: weight - flour };
-    }
+    case "starter":
+      return { ...NOTHING, flour: weight / 2, water: weight / 2 };
     case "flour":
       return { ...NOTHING, flour: weight };
     case "water":
@@ -36,6 +36,10 @@ export const splitWeight = ({ type, weight }: Pick<Ingredient, "type" | "weight"
   }
 };
 
+/**
+ * The numbers the calculator shows. Percentages and hydration come from the exact weights, so
+ * scaling doesn't move them.
+ */
 export const summarizeRecipe = (recipe: Recipe) => {
   const parts = recipe.map(splitWeight);
   const flour = parts.reduce((total, part) => total + part.flour, 0);
@@ -43,10 +47,13 @@ export const summarizeRecipe = (recipe: Recipe) => {
 
   let scaleWeight = 0;
   const rows = recipe.map((ingredient) => {
-    scaleWeight += ingredient.weight;
+    const grams = Math.round(ingredient.weight);
+    scaleWeight += grams;
 
     return {
       ingredient,
+      /** The weight in whole grams. */
+      grams,
       /** What the scale reads once this ingredient and those before it are in. */
       scaleWeight,
       /** Baker's percentage: the weight against the total flour. `null` without flour. */
@@ -56,8 +63,10 @@ export const summarizeRecipe = (recipe: Recipe) => {
 
   return {
     rows,
-    flour,
-    water,
+    // Halves go down for flour and up for water: a starter's odd gram counts as water.
+    // (`abs`, because rounding an empty recipe's flour this way gives -0.)
+    flour: Math.abs(Math.ceil(flour - 0.5)),
+    water: Math.round(water),
     /** Water against flour, in whole percent. `null` without flour. */
     hydration: flour === 0 ? null : Math.round((water / flour) * 100),
   };

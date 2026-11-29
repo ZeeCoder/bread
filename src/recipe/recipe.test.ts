@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { defaultRecipe } from "@/recipe/default-recipe";
 import { parseWeight, splitWeight, summarizeRecipe } from "@/recipe/recipe";
+import { recipeReducer } from "@/recipe/reducer";
 
 describe("splitWeight", () => {
   test.each([
@@ -10,14 +11,6 @@ describe("splitWeight", () => {
     ["salt", { flour: 0, water: 0, salt: 100 }],
   ] as const)("100g of %s", (type, parts) => {
     expect(splitWeight({ type, weight: 100 })).toEqual(parts);
-  });
-
-  test("counts a starter's odd gram as water", () => {
-    expect(splitWeight({ type: "starter", weight: 101 })).toEqual({
-      flour: 50,
-      water: 51,
-      salt: 0,
-    });
   });
 });
 
@@ -36,6 +29,28 @@ describe("summarizeRecipe", () => {
 
   test("gives each ingredient's baker's percentage", () => {
     expect(summary.rows.map((row) => row.percentage)).toEqual([25, 62.5, 12.5, 12.5, 2.5, 60]);
+  });
+
+  test("counts a starter's odd gram as water", () => {
+    const odd = summarizeRecipe(
+      recipeReducer(defaultRecipe, { type: "setWeight", id: 1, weight: 101 }),
+    );
+
+    expect(odd.flour).toBe(575);
+    expect(odd.water).toBe(411);
+  });
+
+  test("shows a scaled recipe in whole grams, with its ratios unchanged", () => {
+    const quarter = summarizeRecipe(
+      recipeReducer(defaultRecipe, { type: "multiply", multiplier: 0.25 }),
+    );
+
+    expect(quarter.rows.map((row) => row.grams)).toEqual([38, 94, 19, 19, 4, 90]);
+    expect(quarter.rows.map((row) => row.scaleWeight)).toEqual([38, 132, 151, 170, 174, 264]);
+    expect(quarter.rows.map((row) => row.percentage)).toEqual(
+      summary.rows.map((row) => row.percentage),
+    );
+    expect(quarter).toMatchObject({ flour: 150, water: 109, hydration: 73 });
   });
 
   test("has no percentages or hydration without flour", () => {

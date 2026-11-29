@@ -50,6 +50,30 @@ test("multipliers scale the whole recipe", async ({ page }) => {
   await expect(page.getByTestId("flour-total")).toHaveText("Flour: 600g");
 });
 
+test("scaling down and back up returns the weights", async ({ page }) => {
+  const inputs = page.getByRole("spinbutton");
+  const values = () =>
+    inputs.evaluateAll((elements) =>
+      elements.map((element) => (element as HTMLInputElement).value),
+    );
+  const click = (multiplier: number) =>
+    page.getByRole("button", { name: `Multiply by ${multiplier}` }).click();
+  const original = ["150", "375", "75", "75", "15", "360"];
+
+  await click(0.25);
+  await expect.poll(values).toEqual(["38", "94", "19", "19", "4", "90"]);
+  await expect(page.getByTestId("flour-total")).toHaveText("Flour: 150g");
+  await expect(page.getByTestId("hydration")).toHaveText("73%");
+
+  await click(2);
+  await click(2);
+  await expect.poll(values).toEqual(original);
+
+  await click(0.5);
+  await click(2);
+  await expect.poll(values).toEqual(original);
+});
+
 test("flours can be added and removed", async ({ page }) => {
   const rows = page.getByTestId("ingredient");
 

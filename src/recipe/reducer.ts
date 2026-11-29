@@ -1,20 +1,10 @@
-import { splitWeight, type Ingredient, type Recipe } from "@/recipe/recipe";
+import type { Recipe } from "@/recipe/recipe";
 
 export type RecipeAction =
   | { type: "setWeight"; id: number; weight: number }
   | { type: "addFlour" }
   | { type: "removeIngredient"; id: number }
   | { type: "multiply"; multiplier: number };
-
-const multiplyWeight = (ingredient: Ingredient, multiplier: number): number => {
-  if (ingredient.type === "starter") {
-    // Flour rounds down and water up, so the starter's total stays close to the exact one.
-    const { flour, water } = splitWeight(ingredient);
-    return Math.floor(flour * multiplier) + Math.ceil(water * multiplier);
-  }
-
-  return Math.round(ingredient.weight * multiplier);
-};
 
 export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
   switch (action.type) {
@@ -31,7 +21,7 @@ export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
     case "multiply":
       return recipe.map((ingredient) => ({
         ...ingredient,
-        weight: multiplyWeight(ingredient, action.multiplier),
+        weight: ingredient.weight * action.multiplier,
       }));
   }
 };
