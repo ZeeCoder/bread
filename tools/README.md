@@ -52,6 +52,10 @@ the checks against a deployment instead (a Vercel preview or production) and ski
 If the web server fails with "Found another Vite preview process", an earlier `vite preview` is
 still running: stop that process (find it with `pgrep -af 'vite preview'`), not every node process.
 
+A local run reuses whatever already serves port 4173, including another session's build. To be sure
+of testing your own, run `pnpm build`, then `pnpm preview --port 4183 --strictPort`, and point the
+suite at it with `PW_BASE_URL=http://localhost:4183`.
+
 Failures keep a trace, a screenshot and a video in `test-results/` (git-ignored).
 
 ## CI
