@@ -53,6 +53,16 @@ still running: stop that process (find it with `pgrep -af 'vite preview'`), not 
 
 Failures keep a trace, a screenshot and a video in `test-results/` (git-ignored).
 
+## CI
+
+GitHub Actions (`.github/workflows/ci.yml`, decision 019) runs `pnpm check` and the whole Playwright
+suite on every push to `master` and on pull requests. `gh run list` shows the runs, `gh run watch`
+follows one, and `gh run view <id> --log-failed` shows what broke; a failed run keeps the Playwright
+report and traces for 7 days (`gh run download <id>`).
+
+It only reports. Vercel deploys production from the same push without waiting, so a red run means
+what is live may be broken: fix it or revert. Run the checks locally before pushing, as before.
+
 ## Screenshots
 
 `pnpm screenshots` walks through the app (default recipe, editing water, doubling, swapping a flour,
