@@ -47,11 +47,11 @@ already decided there.
 - [`docs/decisions/`](docs/decisions/README.md): what was decided and why
 - `src/recipe/`: the recipe, with no React in it. `recipe.ts` says what an ingredient is, how its
   weight splits into flour, water and salt, and does the maths shown on screen; `reducer.ts` holds
-  the changes to a recipe (set a weight, add or remove a flour, multiply); `default-recipe.ts` is
-  the recipe the app opens with (`e2e/calculator.spec.ts` checks its totals). Unit tests sit beside
-  them
+  the changes to a recipe (set a weight or the hydration, add or remove a flour, multiply);
+  `default-recipe.ts` is the recipe the app opens with (`e2e/calculator.spec.ts` checks its totals).
+  Unit tests sit beside them
 - `src/calculator/`: the calculator's components. `calculator.tsx` the screen, `ingredient-row.tsx`
-  one ingredient's row
+  one ingredient's row, `hydration-bar.tsx` the bar whose water is dragged to set the hydration
 - `src/open-on-phone.tsx`: what a desktop gets instead of the calculator (decision 022); the test
   for "desktop" is `DESKTOP_QUERY` in `src/lib/use-media-query.ts`
 - `src/translations.ts`: every UI string, English and Hungarian. Add both when adding text

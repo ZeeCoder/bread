@@ -26,7 +26,9 @@ precise inputs via keyboard as well."
   screen
 - The slider has to work without touch too (keyboard, screen reader). Any new text goes into
   `src/translations.ts` in both languages
-- Related: 017 (exact weights, digits only), 020 (mobile-only, so one editor for all screens),
+- Task 024 made the hydration bar draggable (`src/calculator/hydration-bar.tsx`: relative drag,
+  no momentum). `e2e/touch.ts` drives real touch input for testing gestures
+- Related: 024, 017 (exact weights, digits only), 020 (mobile-only, so one editor for all screens),
   015 (design revisit)
 
 ## Done when

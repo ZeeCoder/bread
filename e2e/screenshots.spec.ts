@@ -1,4 +1,5 @@
 import { test } from "@playwright/test";
+import { finger } from "./touch";
 
 // Captures screenshots and a video walkthrough into e2e/artifacts/<project>/.
 // Run with `pnpm screenshots`. Not a correctness test; see calculator.spec.ts.
@@ -30,6 +31,21 @@ for (const capture of ["screenshots", "video"] as const) {
     await page.getByLabel("Water", { exact: true }).fill("420");
     await pause();
     await shot("02-edited-water");
+
+    // Slowly enough to follow in the video: down to no added water, then up again.
+    const bar = page.getByTestId("hydration-bar");
+    await bar.scrollIntoViewIfNeeded();
+    const { x, y, width, height } = (await bar.boundingBox())!;
+    const start = { x: x + width * 0.8, y: y + height / 2 };
+    const thumb = await finger(page);
+    await thumb.down(start);
+    await thumb.move({ x: x + width * 0.05, y: start.y }, { steps: 40, delay: 40 });
+    await pause();
+    await shot("02-dragged-dry");
+    await thumb.move({ x: start.x - width * 0.08, y: start.y }, { steps: 40, delay: 40 });
+    await thumb.up();
+    await pause();
+    await shot("02-dragged-water");
 
     await page.getByRole("button", { name: "Multiply by 2" }).click();
     await pause();

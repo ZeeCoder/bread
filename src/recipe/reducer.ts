@@ -1,7 +1,8 @@
-import type { Recipe } from "@/recipe/recipe";
+import { waterForHydration, type Recipe } from "@/recipe/recipe";
 
 export type RecipeAction =
   | { type: "setWeight"; id: number; weight: number }
+  | { type: "setHydration"; hydration: number }
   | { type: "addFlour" }
   | { type: "removeIngredient"; id: number }
   | { type: "multiply"; multiplier: number };
@@ -12,6 +13,15 @@ export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
       return recipe.map((ingredient) =>
         ingredient.id === action.id ? { ...ingredient, weight: action.weight } : ingredient,
       );
+    case "setHydration": {
+      // Only the water changes: the flours, the starter and the salt stay as they are.
+      const weight = waterForHydration(recipe, action.hydration);
+      if (weight === null) return recipe;
+
+      return recipe.map((ingredient) =>
+        ingredient.type === "water" ? { ...ingredient, weight } : ingredient,
+      );
+    }
     case "addFlour": {
       const id = Math.max(0, ...recipe.map((ingredient) => ingredient.id)) + 1;
       // It joins the other flours, which are weighed before the salt and the water (decision 020).

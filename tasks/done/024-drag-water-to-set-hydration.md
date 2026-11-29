@@ -29,3 +29,23 @@ The user's idea: "make the water draggable, to adjust hydration by adjusting the
 
 - Dragging the water on a phone or with a mouse changes the water weight, and the hydration follows
 - `pnpm check` and the Playwright suite pass, with a test for dragging, and a recording sent
+
+## Outcome
+
+The hydration bar can be dragged (`src/calculator/hydration-bar.tsx`). The picks below were made
+while building, not by the user, so they aren't decisions and can be changed:
+
+- A drag works from anywhere on the bar and is relative: the water's edge moves as far as the finger
+  does, after 6 px of sideways slop. A tap does nothing; a vertical swipe scrolls the page
+  (`touch-action: pan-y`), and a touch the browser takes over puts the water back
+- It moves in whole percents, setting the water to the whole grams that give that hydration
+  (`waterForHydration`, `src/recipe/recipe.ts`; the `setHydration` action). Back at the percent it
+  started from, the water gets its exact earlier weight
+- The range runs from no added water (13% in the default recipe) to 100%. A higher typed hydration
+  can be dragged down from where it is
+- The bar grew from 32 to 44 px and got a grip at the water's edge, which parts around the number
+- An invisible range input over the bar serves the keyboard and screen readers, named "Hydration"
+- The "mouse" in "Done when" fell away with decision 022 (phones only)
+
+Tested with real touch input in `e2e/hydration.spec.ts` (Chromium, `e2e/touch.ts`). Not tried on a
+physical phone: iOS Safari, its edge gestures, VoiceOver and TalkBack are unchecked.

@@ -42,6 +42,9 @@ only the phone-only screen's.
 
 - `e2e/calculator.spec.ts`: the default recipe's totals, editing, the starter split, multiplying,
   removing and adding flour, the language toggle and that it survives a reload
+- `e2e/hydration.spec.ts`: dragging the water in the hydration bar, by touch and keyboard. Touch
+  goes through `e2e/touch.ts` (Chromium's own touch input), so that scrolling and `touch-action`
+  behave as on a phone; Playwright's mouse would pass without them
 - `e2e/mobile.spec.ts`: phone layout at 320 px (decision 008): tap targets of
   at least 44 px, inputs that don't clip their value, labels on one line, the sticky summary staying
   in view, no horizontal overflow
@@ -49,11 +52,17 @@ only the phone-only screen's.
   English and Hungarian
 - `e2e/screenshots.spec.ts`: not a check; see Screenshots
 
-`PW_BASE_URL=https://... pnpm exec playwright test e2e/calculator.spec.ts e2e/mobile.spec.ts` runs
-the checks against a deployment instead (a Vercel preview or production) and skips the local build.
+`PW_BASE_URL=https://... pnpm exec playwright test e2e/calculator.spec.ts e2e/hydration.spec.ts
+e2e/mobile.spec.ts` runs the checks against a deployment instead (a Vercel preview or production)
+and skips the local build.
 
 If the web server fails with "Found another Vite preview process", an earlier `vite preview` is
-still running: stop that process (find it with `pgrep -af 'vite preview'`), not every node process.
+still running (find it with `pgrep -af 'vite preview'`). If it's your own leftover, stop that
+process, not every node process. If another session may be using it, leave it and serve your own
+build beside it, from its own folder so that `dist/` isn't overwritten:
+`pnpm exec vite build --outDir <folder>`, then
+`pnpm exec vite preview --outDir <folder> --port 4193 --strictPort --bypass-lock`, and
+`PW_BASE_URL=http://localhost:4193`.
 
 A local run reuses whatever already serves port 4173, including another session's build. To be sure
 of testing your own, run `pnpm build`, then `pnpm preview --port 4183 --strictPort`, and point the
@@ -73,10 +82,11 @@ what is live may be broken: fix it or revert. Run the checks locally before push
 
 ## Screenshots
 
-`pnpm screenshots` walks through the app on a phone (default recipe, editing water, doubling,
-swapping a flour, Hungarian) and writes PNGs and `walkthrough.webm` to `e2e/artifacts/mobile/`, and
-shoots the desktop's "open it on your phone" screen, English and Hungarian, into
-`e2e/artifacts/desktop/` (both git-ignored). Send them to the user with SendUserFile.
+`pnpm screenshots` walks through the app on a phone (default recipe, editing water, dragging the
+water, doubling, swapping a flour, Hungarian) and writes PNGs and `walkthrough.webm` to
+`e2e/artifacts/mobile/`, and shoots the desktop's "open it on your phone" screen, English and
+Hungarian, into `e2e/artifacts/desktop/` (both git-ignored). Send them to the user with
+SendUserFile.
 
 Playwright's full-page screenshots show the sticky summary where it sits in the page, not pinned to
 the bottom of the screen; `e2e/mobile.spec.ts` checks the pinning.
@@ -100,7 +110,7 @@ to `ZeeCoder/bread`.
   --project bread --scope viktor-huberts-projects` makes a preview deployment from the working tree
   (it links the folder in `.vercel/`, git-ignored), then run the e2e checks against its URL
 - After a production deploy, check it: `PW_BASE_URL=https://sourdough.vercel.app pnpm exec
-  playwright test e2e/calculator.spec.ts e2e/mobile.spec.ts`
+  playwright test e2e/calculator.spec.ts e2e/hydration.spec.ts e2e/mobile.spec.ts`
 
 ## Task board
 

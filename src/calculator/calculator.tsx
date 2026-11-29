@@ -5,6 +5,7 @@ import { defaultRecipe } from "@/recipe/default-recipe";
 import { summarizeRecipe } from "@/recipe/recipe";
 import { recipeReducer } from "@/recipe/reducer";
 import { Button } from "@/components/ui/button";
+import HydrationBar from "@/calculator/hydration-bar";
 import IngredientRow from "@/calculator/ingredient-row";
 
 const MULTIPLIERS: { multiplier: number; icon: ReactNode; label: string }[] = [
@@ -17,7 +18,8 @@ const MULTIPLIERS: { multiplier: number; icon: ReactNode; label: string }[] = [
 const Calculator = () => {
   const { trans } = use(LanguageContext);
   const [recipe, dispatch] = useReducer(recipeReducer, defaultRecipe);
-  const { rows, flour, water, hydration } = summarizeRecipe(recipe);
+  const { rows, flour, water, hydration, minHydration } = summarizeRecipe(recipe);
+  const waterIngredient = recipe.find(({ type }) => type === "water");
 
   return (
     // overflow-clip (not hidden) so the sticky summary still sticks to the viewport.
@@ -69,22 +71,22 @@ const Calculator = () => {
         aria-label={trans.hydration}
         className="sticky bottom-0 z-10 border-t-2 border-foreground bg-[color-mix(in_oklab,var(--background),black_12%)] px-2.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-lg leading-relaxed shadow-[0_-4px_12px_rgb(0_0_0/0.08)]"
       >
-        {hydration === null ? (
+        {hydration === null || minHydration === null ? (
           "?"
         ) : (
           <>
-            <div className="relative mb-2 h-8 overflow-hidden rounded-md bg-flour">
-              <div
-                className="h-full max-w-full bg-water transition-[width]"
-                style={{ width: `${hydration}%` }}
-              />
-              <div
-                data-testid="hydration"
-                className="absolute inset-0 flex items-center justify-center font-bold text-white drop-shadow"
-              >
-                {hydration}%
-              </div>
-            </div>
+            <HydrationBar
+              label={trans.hydration}
+              hydration={hydration}
+              min={minHydration}
+              water={waterIngredient?.weight ?? 0}
+              onChange={(next) => dispatch({ type: "setHydration", hydration: next })}
+              onRestore={(weight) => {
+                if (waterIngredient) {
+                  dispatch({ type: "setWeight", id: waterIngredient.id, weight });
+                }
+              }}
+            />
             <div className="flex">
               <div className="flex-1" data-testid="water-total">
                 <b>{trans.water}:</b> {water}g

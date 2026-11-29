@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { defaultRecipe } from "@/recipe/default-recipe";
-import type { Recipe } from "@/recipe/recipe";
+import { summarizeRecipe, type Recipe } from "@/recipe/recipe";
 import { recipeReducer } from "@/recipe/reducer";
 
 const weights = (recipe: Recipe) => recipe.map((ingredient) => ingredient.weight);
@@ -11,6 +11,19 @@ describe("recipeReducer", () => {
     const recipe = recipeReducer(defaultRecipe, { type: "setWeight", id: 6, weight: 420 });
 
     expect(weights(recipe)).toEqual([150, 375, 75, 75, 15, 420]);
+  });
+
+  test("sets the hydration by changing the water alone", () => {
+    const recipe = recipeReducer(defaultRecipe, { type: "setHydration", hydration: 80 });
+
+    expect(weights(recipe)).toEqual([150, 375, 75, 75, 15, 405]);
+    expect(summarizeRecipe(recipe).hydration).toBe(80);
+  });
+
+  test("leaves a recipe without flour as it is when setting the hydration", () => {
+    const water = defaultRecipe.filter((ingredient) => ingredient.type === "water");
+
+    expect(recipeReducer(water, { type: "setHydration", hydration: 80 })).toBe(water);
   });
 
   test("adds an empty flour after the other flours", () => {

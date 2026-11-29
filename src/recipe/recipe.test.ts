@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { defaultRecipe } from "@/recipe/default-recipe";
-import { parseWeight, splitWeight, summarizeRecipe } from "@/recipe/recipe";
+import { parseWeight, splitWeight, summarizeRecipe, waterForHydration } from "@/recipe/recipe";
 import { recipeReducer } from "@/recipe/reducer";
 
 describe("splitWeight", () => {
@@ -64,7 +64,45 @@ describe("summarizeRecipe", () => {
   });
 
   test("handles an empty recipe", () => {
-    expect(summarizeRecipe([])).toEqual({ rows: [], flour: 0, water: 0, hydration: null });
+    expect(summarizeRecipe([])).toEqual({
+      rows: [],
+      flour: 0,
+      water: 0,
+      hydration: null,
+      minHydration: null,
+    });
+  });
+
+  test("gives the hydration the recipe has without added water", () => {
+    // The starter's 75g of water against 600g of flour.
+    expect(summary.minHydration).toBe(13);
+  });
+});
+
+describe("waterForHydration", () => {
+  test.each([
+    // 600g of flour, 75g of water in the starter.
+    [100, 525],
+    [75, 375],
+    [73, 363],
+    [14, 9],
+    [13, 0],
+    [0, 0],
+  ])("brings the default recipe to %i%% with %ig of water", (hydration, water) => {
+    expect(waterForHydration(defaultRecipe, hydration)).toBe(water);
+  });
+
+  test("gives whole grams for a scaled recipe", () => {
+    const quarter = recipeReducer(defaultRecipe, { type: "multiply", multiplier: 0.25 });
+
+    // 150g of flour and 18.75g of water in the starter: 112.5g in all is 75%.
+    expect(waterForHydration(quarter, 75)).toBe(94);
+  });
+
+  test("has no answer without flour", () => {
+    const water = defaultRecipe.filter((ingredient) => ingredient.type === "water");
+
+    expect(waterForHydration(water, 70)).toBeNull();
   });
 });
 
