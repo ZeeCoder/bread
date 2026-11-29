@@ -4,7 +4,7 @@ area: tooling
 priority: low
 ---
 
-Optional safeguards the new setup lacks. Not agreed yet: ask the user which to do.
+Safeguards the new setup lacks. The user chose all three (decision 019).
 
 ## Context
 
@@ -17,4 +17,4 @@ Found 2026-11-29, split out of task 019:
 
 ## Done when
 
-- Each safeguard is added or turned down by the user
+- All three safeguards are in place (decision 019), and each is shown to catch its mistake

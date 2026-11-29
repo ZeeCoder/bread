@@ -57,3 +57,4 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [016](016-no-changelog.md)                | No changelog and no version number                                     | tooling |
 | [017](017-default-node-stays-24.md)       | The development machine's default Node stays 24                        | tooling |
 | [018](018-keep-arch-branch.md)            | The local arch branch is kept                                          | process |
+| [019](019-ci-and-stricter-checks.md)      | CI, no Node types in app code, lint warnings fail the checks           | tooling |
