@@ -26,14 +26,14 @@ Keeping unrounded weights and rounding only for display is one option.
 - Scaling down and back up returns the original weights
 - A typed decimal is either rounded predictably or can't be typed
 
-## Progress
+## Outcome
 
-2026-11-29 (`44422b5`): scaling down and back up returns the weights. They are stored exactly and
-rounded only for display (`summarizeRecipe`); percentages, hydration and the flour and water totals
-come from the exact weights, and the scale weight adds up the shown grams. So after a division the
-rows can differ from a total by a gram (default ÷4: flour rows with the starter's half come to
-151g, the total says 150g). Typing a weight replaces the exact one with the typed number.
+2026-11-29 (`44422b5`, `0f03fc8`): scaling down and back up returns the weights. They are stored
+exactly and rounded only for display (`summarizeRecipe`); percentages, hydration and the flour and
+water totals come from the exact weights, and the scale weight adds up the shown grams. So after a
+division the rows can differ from a total by a gram (default ÷4: the flour rows with the starter's
+half come to 151g, the total says 150g). Typing a weight replaces the exact one.
 
-Left: typed decimals, which behave as described above. Waiting for the user to choose: they can't be
-typed (digits only), or they are accepted and rounded to the nearest gram (likely needs
-`type="text" inputMode="decimal"`, so that a comma works). Record the answer in `docs/decisions/`.
+Decimals can't be typed (decision 021): the weight fields are `type="text"` with a numeric keypad,
+and `parseWeight` refuses anything but digits, typed or pasted. With that the desktop spinner arrows
+and arrow-key stepping of the old number fields are gone.
