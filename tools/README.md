@@ -81,4 +81,12 @@ to `ZeeCoder/bread`.
 
 `python3 tools/task_board.py` writes `build/task-board.html` (git-ignored): the tasks in
 [`tasks/`](../tasks/README.md) as a read-only kanban board. Click a card to read the whole task;
-filter by area.
+filter by area. The script is the one from vk-elozetes.
+
+The same page is published as a private claude.ai artifact, the _Sourdough task board_:
+<https://claude.ai/artifact/Ffa8ExXnFKpTBs63HcktHg> (slug `76c29e4f-ec1c-4098-9c15-9a1ec797a0db`).
+It holds a copy of the tasks, not a live view (artifacts can't reach the repo), so **every session
+that adds, moves, edits or finishes a task republishes it** after committing: run the script, then
+call the artifacts `publish_files` tool with that slug, the live version from `get_artifact` as
+`base_version`, and `build/task-board.html` served `as` `index.html`. The header shows when it was
+built and from which commit, so a stale copy is easy to spot.

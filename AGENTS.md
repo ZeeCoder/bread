@@ -36,7 +36,8 @@ already decided there.
 
 ## Where things are
 
-- [`tasks/README.md`](tasks/README.md): the task system (what to do)
+- [`tasks/README.md`](tasks/README.md): the task system (what to do). After changing a task,
+  republish the task board artifact (Task board in [`tools/README.md`](tools/README.md))
 - [`tools/README.md`](tools/README.md): running, checking and testing the app, screenshots,
   releasing on Vercel, the task board
 - [`docs/decisions/`](docs/decisions/README.md): what was decided and why

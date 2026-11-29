@@ -21,6 +21,9 @@ done). Fill in the front matter and a few lines on what and why.
 Move the file: `git mv tasks/backlog/004-foo.md tasks/todo/`. When finishing, add a short
 **Outcome** section saying what changed and where, then move it to `done/`.
 
+After any change here, republish the task board artifact (Task board in
+[`tools/README.md`](../tools/README.md)).
+
 ## Front matter
 
 | Field      | Values                                                                |

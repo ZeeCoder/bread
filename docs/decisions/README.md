@@ -51,3 +51,4 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [010](010-node-26-pnpm-corepack.md)       | Node 26 everywhere; Vercel installs with pnpm through Corepack         | release |
 | [011](011-drop-now-sh.md)                 | The now.sh names are dropped; the vercel.app names are project domains | release |
 | [012](012-agents-md-only.md)              | Agent instructions live in AGENTS.md only                              | tooling |
+| [013](013-task-board-artifact.md)         | The task board is published as a claude.ai artifact                    | tooling |
