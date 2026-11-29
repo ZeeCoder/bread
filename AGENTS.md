@@ -3,8 +3,8 @@
 The app: _Sourdough_, a bread ingredients calculator. You enter the weights of a recipe (starter,
 flours, salt, water); it shows each ingredient's baker's percentage, the running scale weight, the
 total flour and water, and the hydration, and scales the recipe up or down. English and Hungarian.
-It's a client-only single page: Vite, React 19, TypeScript, Tailwind CSS 4 and shadcn/ui, deployed on
-Vercel from `master` (decisions 001, 003, 009).
+It's a client-only single page for phones only (decision 022): Vite, React 19, TypeScript,
+Tailwind CSS 4 and shadcn/ui, deployed on Vercel from `master` (decisions 001, 003, 009).
 
 No one really used the app before the 2026 migration (the user, 2026-11-29): don't add work for old
 installs or old stored data.
@@ -17,11 +17,12 @@ installs or old stored data.
   paths and leave what isn't yours
 - **Do the checks yourself**, in headless Playwright, before reporting: the user reviews through git
   and the live site, and can revert
-- **Show visible changes** with a screenshot or a recording (`pnpm screenshots`), phone and
-  desktop, unless trivial. The user is often on Remote Control: send files with SendUserFile, and
+- **Show visible changes** with a screenshot or a recording (`pnpm screenshots`), unless
+  trivial. The user is often on Remote Control: send files with SendUserFile, and
   give the full answer in the closing message
-- **Phones first**: the app is mostly used on a phone. Every change keeps the phone layout rules
-  of decision 008, and `e2e/mobile.spec.ts` must pass
+- **Phones only**: there is no desktop layout; a desktop (mouse or trackpad) gets an "open it on
+  your phone" screen (decision 022). Every change keeps the phone layout rules of decision 008,
+  and `e2e/mobile.spec.ts` must pass
 - **Keys** (Vercel tokens and the like) stay out of the repo and out of messages
 - **One session per task, and leave no knowledge behind**: before finishing, write what you found
   into the task's file or the docs, and move reusable scripts to `tools/`, documented in
@@ -51,6 +52,8 @@ already decided there.
   them
 - `src/calculator/`: the calculator's components. `calculator.tsx` the screen, `ingredient-row.tsx`
   one ingredient's row
+- `src/open-on-phone.tsx`: what a desktop gets instead of the calculator (decision 022); the test
+  for "desktop" is `DESKTOP_QUERY` in `src/lib/use-media-query.ts`
 - `src/translations.ts`: every UI string, English and Hungarian. Add both when adding text
 - `src/components/ui/`: shadcn/ui components, generated (`pnpm dlx shadcn@latest add ...`). Keep
   edits there small; oxlint skips the folder

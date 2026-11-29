@@ -60,3 +60,4 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [019](019-ci-and-stricter-checks.md)         | CI, no Node types in app code, lint warnings fail the checks           | tooling    |
 | [020](020-added-flours-join-the-flours.md)   | A flour added with + joins the other flours                            | calculator |
 | [021](021-weight-fields-take-digits-only.md) | Weight fields take digits only                                         | calculator |
+| [022](022-phones-only.md)                    | Phones only; a desktop gets an "open it on your phone" screen          | ui         |

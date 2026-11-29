@@ -21,9 +21,9 @@ const Calculator = () => {
 
   return (
     // overflow-clip (not hidden) so the sticky summary still sticks to the viewport.
-    <div className="overflow-clip bg-black/10 sm:rounded-lg">
+    <div className="overflow-clip bg-black/10">
       {/* The rows share these columns. The outer ones include a row's side padding. */}
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_3.375rem] gap-x-3 sm:grid-cols-[7.625rem_minmax(0,1fr)_auto_auto_3.375rem] sm:gap-x-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_3.375rem] gap-x-3">
         {rows.map(({ ingredient: { id, type, label }, grams, scaleWeight, percentage }) => (
           <IngredientRow
             key={id}
@@ -40,13 +40,13 @@ const Calculator = () => {
         ))}
       </div>
 
-      <div className="flex items-center gap-3 px-2.5 py-2.5 sm:gap-4">
-        <div className="grid flex-1 grid-cols-4 gap-2 sm:flex sm:flex-none">
+      <div className="flex items-center gap-3 px-2.5 py-2.5">
+        <div className="grid flex-1 grid-cols-4 gap-2">
           {MULTIPLIERS.map(({ multiplier, icon, label }) => (
             <Button
               key={multiplier}
               aria-label={`Multiply by ${multiplier}`}
-              className="h-11 gap-0.5 bg-multiply px-2 text-base font-bold text-white hover:bg-multiply/90 sm:h-9 sm:px-3 sm:text-sm"
+              className="h-11 gap-0.5 bg-multiply px-2 text-base font-bold text-white hover:bg-multiply/90"
               onClick={() => dispatch({ type: "multiply", multiplier })}
             >
               {icon}
@@ -64,10 +64,10 @@ const Calculator = () => {
         </Button>
       </div>
 
-      {/* Sticky on phones so the result stays visible while editing. */}
+      {/* Sticky so the result stays visible while editing. */}
       <section
         aria-label={trans.hydration}
-        className="sticky bottom-0 z-10 border-t-2 border-foreground bg-[color-mix(in_oklab,var(--background),black_12%)] px-2.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-lg leading-relaxed shadow-[0_-4px_12px_rgb(0_0_0/0.08)] sm:static sm:shadow-none"
+        className="sticky bottom-0 z-10 border-t-2 border-foreground bg-[color-mix(in_oklab,var(--background),black_12%)] px-2.5 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] text-lg leading-relaxed shadow-[0_-4px_12px_rgb(0_0_0/0.08)]"
       >
         {hydration === null ? (
           "?"

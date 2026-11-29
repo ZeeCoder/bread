@@ -10,6 +10,9 @@ const translations: Record<string, Record<string, string>> = {
     ryeFlour: "Rye Flour",
     wholemealFlour: "Wholemeal Flour",
     contact: "Contact",
+    phoneOnly: "Sourdough is made for phones",
+    openOnPhone: "Scan the code with your phone, or open",
+    qrCode: "QR code of the app's address",
   },
   hu: {
     addFlour: "Több Liszt",
@@ -22,6 +25,9 @@ const translations: Record<string, Record<string, string>> = {
     ryeFlour: "Rozsliszt",
     wholemealFlour: "Teljeskiőrlésű Liszt",
     contact: "Kapcsolat",
+    phoneOnly: "A Kovász telefonra készült",
+    openOnPhone: "Olvasd be a kódot a telefonoddal, vagy nyisd meg itt:",
+    qrCode: "Az alkalmazás címének QR-kódja",
   },
 };
 

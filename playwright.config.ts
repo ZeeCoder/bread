@@ -19,8 +19,13 @@ export default defineConfig({
     video: "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    // The app is for phones only (decision 022): a desktop only gets the "open on your phone" screen.
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testIgnore: /desktop\.spec\.ts/ },
+    {
+      name: "desktop",
+      use: { ...devices["Desktop Chrome"] },
+      testMatch: /(desktop|screenshots)\.spec\.ts/,
+    },
   ],
   // Tests run against the production build, served by `vite preview`.
   webServer: externalBaseURL

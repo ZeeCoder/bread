@@ -36,14 +36,17 @@ then fails the check.
 ## End-to-end tests
 
 `pnpm test:e2e` runs Playwright (`playwright.config.ts`) headless: it builds the app, serves it with
-`vite preview` on port 4173, and runs `e2e/` in two projects, `desktop` (Desktop Chrome) and
-`mobile` (Pixel 7, touch).
+`vite preview` on port 4173, and runs `e2e/` in two projects. The app is for phones only
+(decision 022), so `mobile` (Pixel 7, touch) runs the app's tests, and `desktop` (Desktop Chrome)
+only the phone-only screen's.
 
 - `e2e/calculator.spec.ts`: the default recipe's totals, editing, the starter split, multiplying,
   removing and adding flour, the language toggle and that it survives a reload
-- `e2e/mobile.spec.ts`: phone layout at 320 px (decision 008), `mobile` project only: tap targets of
+- `e2e/mobile.spec.ts`: phone layout at 320 px (decision 008): tap targets of
   at least 44 px, inputs that don't clip their value, labels on one line, the sticky summary staying
   in view, no horizontal overflow
+- `e2e/desktop.spec.ts`: a desktop, wide or narrow, gets the "open it on your phone" screen, in
+  English and Hungarian
 - `e2e/screenshots.spec.ts`: not a check; see Screenshots
 
 `PW_BASE_URL=https://... pnpm exec playwright test e2e/calculator.spec.ts e2e/mobile.spec.ts` runs
@@ -70,9 +73,10 @@ what is live may be broken: fix it or revert. Run the checks locally before push
 
 ## Screenshots
 
-`pnpm screenshots` walks through the app (default recipe, editing water, doubling, swapping a flour,
-Hungarian) and writes PNGs and `walkthrough.webm` to `e2e/artifacts/desktop/` and
-`e2e/artifacts/mobile/` (git-ignored). Send them to the user with SendUserFile.
+`pnpm screenshots` walks through the app on a phone (default recipe, editing water, doubling,
+swapping a flour, Hungarian) and writes PNGs and `walkthrough.webm` to `e2e/artifacts/mobile/`, and
+shoots the desktop's "open it on your phone" screen, English and Hungarian, into
+`e2e/artifacts/desktop/` (both git-ignored). Send them to the user with SendUserFile.
 
 Playwright's full-page screenshots show the sticky summary where it sits in the page, not pinned to
 the bottom of the screen; `e2e/mobile.spec.ts` checks the pinning.

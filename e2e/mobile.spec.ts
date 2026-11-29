@@ -1,11 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-// Phone-specific layout checks. Run at the smallest common width (320px, e.g.
-// iPhone SE 1st gen / small Androids) under the touch-enabled "mobile" project.
+// Phone layout checks (decision 008), at the smallest common width (320px, e.g. iPhone SE 1st gen /
+// small Androids).
 test.use({ viewport: { width: 320, height: 640 } });
 
-test.beforeEach(async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "mobile", "phone layout only");
+test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 

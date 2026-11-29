@@ -3,14 +3,20 @@ import LanguageToggle from "@/language-toggle";
 import Calculator from "@/calculator/calculator";
 import { LanguageContext } from "@/language-context";
 import { Button } from "@/components/ui/button";
+import { DESKTOP_QUERY, useMediaQuery } from "@/lib/use-media-query";
+import OpenOnPhone from "@/open-on-phone";
 
 const App = () => {
   const { trans } = use(LanguageContext);
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+
+  // The app is for phones only (decision 022).
+  if (isDesktop) return <OpenOnPhone />;
 
   return (
-    <div className="relative pt-[max(0.75rem,env(safe-area-inset-top))] pr-[env(safe-area-inset-right)] pb-5 pl-[env(safe-area-inset-left)] sm:pt-8">
+    <div className="relative pt-[max(0.75rem,env(safe-area-inset-top))] pr-[env(safe-area-inset-right)] pb-5 pl-[env(safe-area-inset-left)]">
       <main className="mx-auto max-w-[600px]">
-        <div className="mb-3 flex justify-end px-2.5 sm:mb-5 sm:px-0">
+        <div className="mb-3 flex justify-end px-2.5">
           <LanguageToggle />
         </div>
         <Calculator />

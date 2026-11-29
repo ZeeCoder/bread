@@ -2,7 +2,7 @@
 title: Phones first: 44 px targets, two-line rows, a sticky summary
 date: 2026-11-29
 area: ui
-status: accepted
+status: superseded by 022 (the one-line layout from 640 px; the rest stands)
 ---
 
 After the migration the user asked: "hmm, is it mobile optimised? doesn't seem like it?" It wasn't

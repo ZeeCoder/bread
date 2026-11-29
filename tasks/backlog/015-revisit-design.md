@@ -10,7 +10,8 @@ needs to see at a glance while weighing, and what can go.
 
 ## Context
 
-- Start from `pnpm screenshots` (phone and desktop, English and Hungarian) and a walk through the
+- The app is for phones only (decision 022, task 020)
+- Start from `pnpm screenshots` (English and Hungarian) and a walk through the
   default recipe on a phone
 - Questions worth asking: is the hydration (the number people come for) prominent enough; are the
   per-ingredient numbers (baker's percentage, running scale weight) clear without explanation; is

@@ -11,6 +11,7 @@ test.use({ video: "off", trace: "off" });
 // the video.
 for (const capture of ["screenshots", "video"] as const) {
   test(`walkthrough ${capture}`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "mobile", "a desktop only gets the open-on-phone screen");
     const dir = `e2e/artifacts/${testInfo.project.name}`;
     const shot = async (name: string) => {
       if (capture === "screenshots") {
@@ -48,3 +49,13 @@ for (const capture of ["screenshots", "video"] as const) {
     if (capture === "video") await page.screencast.stop();
   });
 }
+
+test("open on your phone", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop", "only a desktop gets it");
+  const dir = `e2e/artifacts/${testInfo.project.name}`;
+
+  await page.goto("/");
+  await page.screenshot({ path: `${dir}/01-open-on-phone.png` });
+  await page.getByRole("button", { name: "Switch language to HU" }).click();
+  await page.screenshot({ path: `${dir}/02-open-on-phone-hungarian.png` });
+});
