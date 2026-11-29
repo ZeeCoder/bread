@@ -27,3 +27,8 @@ and makes deploys harder to check. Doing this task supersedes that decision: rec
 - A new deploy reaches an installed app without clearing its data, and the user is told
 - `e2e/` covers the manifest and the offline load; `e2e/mobile.spec.ts` still passes
 - A decision superseding 004 is recorded
+
+## Outcome
+
+2026-11-29: closed without building it. The user changed their mind, so the PWA stays dropped
+(decision 014). No code changed.

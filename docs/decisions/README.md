@@ -52,3 +52,4 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [011](011-drop-now-sh.md)                 | The now.sh names are dropped; the vercel.app names are project domains | release |
 | [012](012-agents-md-only.md)              | Agent instructions live in AGENTS.md only                              | tooling |
 | [013](013-task-board-artifact.md)         | The task board is published as a claude.ai artifact                    | tooling |
+| [014](014-pwa-stays-dropped.md)           | The PWA is not coming back                                             | tooling |
