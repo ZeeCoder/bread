@@ -38,3 +38,29 @@ precise inputs via keyboard as well."
 - The user has tried it on a phone and picked the design, recorded as a decision
 - `pnpm check` and the Playwright suite pass, with tests for sliding and typing, and screenshots or
   a recording sent
+
+## Outcome
+
+Tapping a weight opens a bottom sheet with a flickable ruler and a typed field (decision 024):
+`src/calculator/weight-editor.tsx`, `ruler.tsx`, `weight-input.tsx` and `use-fling.ts`. The user
+tried the prototypes on a phone through Vercel previews and picked the ruler. Swiping the field
+itself, and step buttons or a step picker for 5/10/50 g, were tried and dropped.
+
+These picks were made while building, not by the user, so they can be changed:
+
+- A gram is 10 px on the ruler. Pulling the tape left adds, as when pulling a measuring tape
+- A drag starts after 6 px sideways. Each pixel counts for `1 + (speed / 1800 px/s)²`, so a slow
+  drag moves single grams and a flick hundreds. The glide's speed falls to a third every 325 ms (as
+  on iOS) and stops on a whole gram. A finger held still for 100 ms before lifting doesn't glide; a
+  finger on a glide catches it
+- The range is 0 to 99 999 g, so multiplying has no low ceiling
+- The sheet doesn't focus the field when it opens, so the keyboard doesn't cover the ruler; tapping
+  the grams brings it up
+- An invisible range input on the ruler serves the keyboard and screen readers: arrows ±1 g, Page
+  Up/Down ±10 g, Home 0
+- The hydration bar keeps its own drag (task 024) and doesn't open the editor
+
+Tested in `e2e/editor.spec.ts` with real touch input (`e2e/touch.ts`), and every other spec edits
+weights through the sheet (`e2e/weights.ts`). Headless Chromium sends touch moves about 50 ms
+apart, which is why the release speed is measured over 100 ms. iOS Safari, VoiceOver and TalkBack
+are unchecked.

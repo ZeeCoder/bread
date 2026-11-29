@@ -13,6 +13,10 @@ const translations: Record<string, Record<string, string>> = {
     phoneOnly: "Sourdough is made for phones",
     openOnPhone: "Scan the code with your phone, or open",
     qrCode: "QR code of the app's address",
+    done: "Done",
+    slideOrType: "Flick the ruler, or tap the grams to type",
+    gramLess: "A gram less",
+    gramMore: "A gram more",
   },
   hu: {
     addFlour: "Több Liszt",
@@ -28,6 +32,10 @@ const translations: Record<string, Record<string, string>> = {
     phoneOnly: "A Kovász telefonra készült",
     openOnPhone: "Olvasd be a kódot a telefonoddal, vagy nyisd meg itt:",
     qrCode: "Az alkalmazás címének QR-kódja",
+    done: "Kész",
+    slideOrType: "Pöccintsd a vonalzót, vagy koppints a grammra",
+    gramLess: "Egy grammal kevesebb",
+    gramMore: "Egy grammal több",
   },
 };
 

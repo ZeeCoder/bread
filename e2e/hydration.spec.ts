@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { finger } from "./touch";
+import { setWeight, weight } from "./weights";
 
 // Dragging the water in the hydration bar. The default recipe has 600g of flour and 75g of water in
 // the starter: a percent is 6g, and with no water added it's at 13%.
@@ -11,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-const water = (page: Page) => page.getByLabel("Water", { exact: true });
+const water = (page: Page) => weight(page, "Water");
 const hydration = (page: Page) => page.getByTestId("hydration");
 
 /** Where the middle of the bar is, and how wide a percent of it is. */
@@ -45,45 +46,44 @@ const drag = async (page: Page, percents: number) => {
 test("dragging the water sets the hydration by its weight", async ({ page }) => {
   await drag(page, 10);
   await expect(hydration(page)).toHaveText("83%");
-  await expect(water(page)).toHaveValue("423");
+  await expect(water(page)).toHaveText("423");
   await expect(page.getByTestId("water-total")).toHaveText("Water: 498g");
   await expect(page.getByTestId("flour-total")).toHaveText("Flour: 600g");
   await expect(page.getByTestId("scale-weight").last()).toHaveText("1113g");
 
   await drag(page, -20);
   await expect(hydration(page)).toHaveText("63%");
-  await expect(water(page)).toHaveValue("303");
+  await expect(water(page)).toHaveText("303");
 });
 
 test("dragging stops with no water and with the bar full", async ({ page }) => {
   await drag(page, -45);
   await drag(page, -45);
   await expect(hydration(page)).toHaveText("13%");
-  await expect(water(page)).toHaveValue("0");
+  await expect(water(page)).toHaveText("0");
   await expect(page.getByTestId("water-total")).toHaveText("Water: 75g");
 
   await drag(page, 48);
   await drag(page, 48);
   await expect(hydration(page)).toHaveText("100%");
-  await expect(water(page)).toHaveValue("525");
+  await expect(water(page)).toHaveText("525");
 });
 
 test("dragging back to the start returns the weight the water had", async ({ page }) => {
   const thumb = await grab(page);
   await thumb.to(10);
-  await expect(water(page)).toHaveValue("423");
+  await expect(water(page)).toHaveText("423");
   // A tenth of a percent past the start, which rounds to it.
   await thumb.to(0.1);
   await thumb.up();
 
   // 73% would be 363g: the recipe's 360g (72.5%) comes back instead.
-  await expect(water(page)).toHaveValue("360");
+  await expect(water(page)).toHaveText("360");
   await expect(hydration(page)).toHaveText("73%");
 });
 
 test("a typed hydration past the full bar doesn't jump when dragged", async ({ page }) => {
-  await water(page).fill("645");
-  await water(page).blur();
+  await setWeight(page, "Water", "645");
   await expect(hydration(page)).toHaveText("120%");
 
   await drag(page, -5);
@@ -94,7 +94,7 @@ test("a tap changes nothing", async ({ page }) => {
   const { x, y, percent } = await measure(page);
   await page.touchscreen.tap(x - 30 * percent, y);
 
-  await expect(water(page)).toHaveValue("360");
+  await expect(water(page)).toHaveText("360");
 });
 
 test("a vertical swipe on the bar scrolls the page and leaves the water", async ({ page }) => {
@@ -110,7 +110,7 @@ test("a vertical swipe on the bar scrolls the page and leaves the water", async 
   await thumb.up();
 
   await expect.poll(scrolled).toBeGreaterThan(before);
-  await expect(water(page)).toHaveValue("360");
+  await expect(water(page)).toHaveText("360");
 });
 
 test("a sideways drag doesn't scroll the page", async ({ page }) => {
@@ -136,9 +136,9 @@ test("the keyboard moves the water too", async ({ page }) => {
   await slider.focus();
   await page.keyboard.press("ArrowRight");
   await expect(hydration(page)).toHaveText("74%");
-  await expect(water(page)).toHaveValue("369");
+  await expect(water(page)).toHaveText("369");
   await page.keyboard.press("Home");
-  await expect(water(page)).toHaveValue("0");
+  await expect(water(page)).toHaveText("0");
   await page.keyboard.press("End");
-  await expect(water(page)).toHaveValue("525");
+  await expect(water(page)).toHaveText("525");
 });

@@ -62,3 +62,4 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [021](021-weight-fields-take-digits-only.md) | Weight fields take digits only                                         | calculator |
 | [022](022-phones-only.md)                    | Phones only; a desktop gets an "open it on your phone" screen          | ui         |
 | [023](023-zero-weight-shows-0.md)            | A weight of zero shows 0                                               | calculator |
+| [024](024-ruler-sheet.md)                    | Weights are edited in a bottom sheet with a flickable ruler            | ui         |

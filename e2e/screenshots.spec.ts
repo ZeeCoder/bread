@@ -1,5 +1,6 @@
 import { test } from "@playwright/test";
 import { finger } from "./touch";
+import { editor, setWeight, weight } from "./weights";
 
 // Captures screenshots and a video walkthrough into e2e/artifacts/<project>/.
 // Run with `pnpm screenshots`. Not a correctness test; see calculator.spec.ts.
@@ -28,7 +29,22 @@ for (const capture of ["screenshots", "video"] as const) {
     await pause();
     await shot("01-default");
 
-    await page.getByLabel("Water", { exact: true }).fill("420");
+    // The weight editor: a flick on the ruler, then the grams typed.
+    await weight(page, "Water").click();
+    await pause();
+    await shot("02-editor");
+    const ruler = (await page.getByTestId("ruler").boundingBox())!;
+    const flick = await finger(page);
+    const middle = { x: ruler.x + ruler.width * 0.7, y: ruler.y + ruler.height / 2 };
+    await flick.down(middle);
+    await flick.move({ x: ruler.x + ruler.width * 0.3, y: middle.y }, { steps: 8, delay: 16 });
+    await flick.up();
+    await page.waitForTimeout(1200);
+    await shot("02-editor-flicked");
+    await editor(page).field.fill("420");
+    await pause();
+    await shot("02-editor-typed");
+    await page.getByRole("button", { name: "Done" }).click();
     await pause();
     await shot("02-edited-water");
 
@@ -54,7 +70,7 @@ for (const capture of ["screenshots", "video"] as const) {
     await page.getByRole("button", { name: "Remove Rye Flour" }).click();
     await pause();
     await page.getByRole("button", { name: "Add Flour" }).click();
-    await page.getByLabel("Flour", { exact: true }).fill("150");
+    await setWeight(page, "Flour", "150");
     await pause();
     await shot("04-flour-swapped");
 

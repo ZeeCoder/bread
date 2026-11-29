@@ -1,30 +1,35 @@
 import { useId, useState } from "react";
 import { Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { parseWeight } from "@/recipe/recipe";
+import WeightEditor from "@/calculator/weight-editor";
 
 type Props = {
   label: string;
   weight: number;
   scaleWeight: number;
   percentage: string;
+  hydration: number | null;
   onChange: (weight: number) => void;
   onRemove?: () => void;
 };
 
 /**
- * Two lines per ingredient, so the input gets real width.
+ * Two lines per ingredient, so the weight gets real width. Tapping it opens the weight editor.
  *   [label ............. ] [−]
  *   [input   ] [scale / %] [−]
  * The columns belong to the parent grid (`calculator.tsx`), so rows line up with each other.
  */
-const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRemove }: Props) => {
+const IngredientRow = ({
+  label,
+  weight,
+  scaleWeight,
+  percentage,
+  hydration,
+  onChange,
+  onRemove,
+}: Props) => {
   const id = useId();
-  // A weight of 0 shows as 0, except in a field just emptied by typing, which stays empty to be
-  // typed into.
-  const [emptied, setEmptied] = useState(false);
-  if (emptied && weight !== 0) setEmptied(false);
+  const [open, setOpen] = useState(false);
 
   return (
     <div
@@ -34,28 +39,23 @@ const IngredientRow = ({ label, weight, scaleWeight, percentage, onChange, onRem
       <label htmlFor={id} className="truncate font-bold [grid-area:label]">
         {label}
       </label>
-      <Input
+      <button
         id={id}
-        // Not `type="number"`, which lets decimals, signs and exponents be typed.
-        type="text"
-        inputMode="numeric"
-        enterKeyHint="done"
-        autoComplete="off"
-        value={emptied && weight === 0 ? "" : weight}
-        // Refusing a typed character before it lands keeps the selection.
-        onBeforeInput={(event) => {
-          if (parseWeight(event.data) === null) event.preventDefault();
-        }}
-        // This also catches what gets past that, such as a paste.
-        onChange={(event) => {
-          const typed = parseWeight(event.target.value);
-          if (typed === null) return;
-          setEmptied(event.target.value === "");
-          onChange(typed);
-        }}
-        onBlur={() => setEmptied(false)}
-        onFocus={(event) => event.currentTarget.select()}
-        className="h-11 border-none bg-white/40 text-xl shadow-none [grid-area:input] md:text-xl"
+        type="button"
+        data-testid="weight"
+        className="flex h-11 items-center rounded-md bg-white/40 px-3 text-left text-xl tabular-nums [grid-area:input]"
+        onClick={() => setOpen(true)}
+      >
+        {weight}
+      </button>
+      <WeightEditor
+        open={open}
+        onOpenChange={setOpen}
+        label={label}
+        weight={weight}
+        percentage={percentage}
+        hydration={hydration}
+        onChange={onChange}
       />
       <div className="flex flex-col items-end font-bold whitespace-nowrap tabular-nums [grid-area:weight]">
         <span data-testid="scale-weight">{scaleWeight}g</span>

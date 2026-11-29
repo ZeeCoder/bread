@@ -42,6 +42,9 @@ only the phone-only screen's.
 
 - `e2e/calculator.spec.ts`: the default recipe's totals, editing, the starter split, multiplying,
   removing and adding flour, the language toggle and that it survives a reload
+- `e2e/editor.spec.ts`: the weight editor (decision 024): a flick on the ruler glides on, typing,
+  the ruler's keys, −1/+1 g, Hungarian. `e2e/weights.ts` has the helpers every spec uses to open
+  the editor and set a weight
 - `e2e/hydration.spec.ts`: dragging the water in the hydration bar, by touch and keyboard. Touch
   goes through `e2e/touch.ts` (Chromium's own touch input), so that scrolling and `touch-action`
   behave as on a phone; Playwright's mouse would pass without them
@@ -52,8 +55,8 @@ only the phone-only screen's.
   English and Hungarian
 - `e2e/screenshots.spec.ts`: not a check; see Screenshots
 
-`PW_BASE_URL=https://... pnpm exec playwright test e2e/calculator.spec.ts e2e/hydration.spec.ts
-e2e/mobile.spec.ts` runs the checks against a deployment instead (a Vercel preview or production)
+`PW_BASE_URL=https://... pnpm exec playwright test e2e/calculator.spec.ts e2e/editor.spec.ts
+e2e/hydration.spec.ts e2e/mobile.spec.ts` runs the checks against a deployment instead (a Vercel preview or production)
 and skips the local build.
 
 If the web server fails with "Found another Vite preview process", an earlier `vite preview` is
@@ -82,8 +85,8 @@ what is live may be broken: fix it or revert. Run the checks locally before push
 
 ## Screenshots
 
-`pnpm screenshots` walks through the app on a phone (default recipe, editing water, dragging the
-water, doubling, swapping a flour, Hungarian) and writes PNGs and `walkthrough.webm` to
+`pnpm screenshots` walks through the app on a phone (default recipe, the weight editor flicked and
+typed, editing water, dragging the water, doubling, swapping a flour, Hungarian) and writes PNGs and `walkthrough.webm` to
 `e2e/artifacts/mobile/`, and shoots the desktop's "open it on your phone" screen, English and
 Hungarian, into `e2e/artifacts/desktop/` (both git-ignored). Send them to the user with
 SendUserFile.

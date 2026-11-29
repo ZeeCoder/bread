@@ -33,6 +33,7 @@ const Calculator = () => {
             weight={grams}
             scaleWeight={scaleWeight}
             percentage={percentage === null ? "–" : `${percentage.toFixed(2)}%`}
+            hydration={hydration}
             onChange={(weight) => dispatch({ type: "setWeight", id, weight })}
             onRemove={
               // Only flours can be removed.
