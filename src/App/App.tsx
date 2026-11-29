@@ -1,5 +1,4 @@
 import { use } from "react";
-import { version } from "../../package.json";
 import Lang from "@/Lang/Lang";
 import Calculator from "@/Calculator/Calculator";
 import { DefaultRecipe } from "@/DefaultRecipe";
@@ -30,7 +29,6 @@ const App = () => {
             </a>
           </Button>
         </div>
-        <div className="mt-2.5 text-sm text-muted-foreground opacity-70">v{version}</div>
       </footer>
     </div>
   );

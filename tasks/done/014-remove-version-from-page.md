@@ -19,3 +19,8 @@ nothing about what is deployed.
 
 - No version number on the page, phone or desktop, and no `package.json` import in `src/`
 - `pnpm check` and the e2e suite pass
+
+## Outcome
+
+2026-11-29: the version line and the `package.json` import are gone from `src/App/App.tsx`; the
+footer ends at the contact links. `version` stays in `package.json`.
