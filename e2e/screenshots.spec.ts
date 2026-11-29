@@ -3,37 +3,48 @@ import { test } from "@playwright/test";
 // Captures screenshots and a video walkthrough into e2e/artifacts/<project>/.
 // Run with `pnpm screenshots`. Not a correctness test; see calculator.spec.ts.
 
-test.use({ video: { mode: "on", size: { width: 1280, height: 900 } } });
+// The walkthrough records itself, at the size of each project's viewport. Tracing has to be off:
+// it records the page too, scaled to fit 800×800, and its size would win.
+test.use({ video: "off", trace: "off" });
 
-test("walkthrough", async ({ page }, testInfo) => {
-  const dir = `e2e/artifacts/${testInfo.project.name}`;
-  const shot = (name: string) => page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
-  const pause = () => page.waitForTimeout(600);
+// The same steps twice: a full-page screenshot resizes the page for a moment, which would flash in
+// the video.
+for (const capture of ["screenshots", "video"] as const) {
+  test(`walkthrough ${capture}`, async ({ page }, testInfo) => {
+    const dir = `e2e/artifacts/${testInfo.project.name}`;
+    const shot = async (name: string) => {
+      if (capture === "screenshots") {
+        await page.screenshot({ path: `${dir}/${name}.png`, fullPage: true });
+      }
+    };
+    const pause = () => page.waitForTimeout(600);
 
-  await page.goto("/");
-  await pause();
-  await shot("01-default");
+    if (capture === "video") {
+      await page.screencast.start({ path: `${dir}/walkthrough.webm`, size: page.viewportSize()! });
+    }
+    await page.goto("/");
+    await pause();
+    await shot("01-default");
 
-  await page.getByLabel("Water", { exact: true }).fill("420");
-  await pause();
-  await shot("02-edited-water");
+    await page.getByLabel("Water", { exact: true }).fill("420");
+    await pause();
+    await shot("02-edited-water");
 
-  await page.getByRole("button", { name: "Multiply by 2" }).click();
-  await pause();
-  await shot("03-doubled");
+    await page.getByRole("button", { name: "Multiply by 2" }).click();
+    await pause();
+    await shot("03-doubled");
 
-  await page.getByRole("button", { name: "Remove Rye Flour" }).click();
-  await pause();
-  await page.getByRole("button", { name: "Add Flour" }).click();
-  await page.getByTestId("ingredient").last().getByRole("spinbutton").fill("150");
-  await pause();
-  await shot("04-flour-swapped");
+    await page.getByRole("button", { name: "Remove Rye Flour" }).click();
+    await pause();
+    await page.getByRole("button", { name: "Add Flour" }).click();
+    await page.getByTestId("ingredient").last().getByRole("spinbutton").fill("150");
+    await pause();
+    await shot("04-flour-swapped");
 
-  await page.getByRole("button", { name: "Switch language to HU" }).click();
-  await pause();
-  await shot("05-hungarian");
+    await page.getByRole("button", { name: "Switch language to HU" }).click();
+    await pause();
+    await shot("05-hungarian");
 
-  const video = page.video();
-  await page.close();
-  await video?.saveAs(`${dir}/walkthrough.webm`);
-});
+    if (capture === "video") await page.screencast.stop();
+  });
+}
