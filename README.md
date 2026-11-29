@@ -4,7 +4,7 @@ Vite + React + Tailwind CSS + shadcn/ui, deployed on Vercel.
 
 ## Development
 
-Requires Node 22.12+ and pnpm (`corepack enable pnpm`).
+Requires Node 26 (`nvm use` reads `.nvmrc`) and pnpm via corepack (`npm i -g corepack && corepack enable pnpm`; Node 25+ no longer bundles corepack).
 
 ```bash
 pnpm install
