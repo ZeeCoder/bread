@@ -14,14 +14,14 @@ pnpm exec playwright install chromium          # once, for the e2e tests
 ```
 
 `pnpm install` also installs the pre-commit hook (simple-git-hooks), which runs
-`pnpm format:check && pnpm lint`.
+`pnpm format:check && pnpm lint`. Lint warnings fail it, as they fail `pnpm check` (decision 019).
 
 ## Everyday commands
 
 ```bash
 pnpm dev            # dev server with hot reload, http://localhost:5173
 pnpm format         # oxfmt, writes
-pnpm check          # oxfmt --check, oxlint, tsc --noEmit
+pnpm check          # oxfmt --check, oxlint (warnings fail), tsc --noEmit
 pnpm build          # tsc, then vite build into dist/
 pnpm preview        # serve dist/
 ```
