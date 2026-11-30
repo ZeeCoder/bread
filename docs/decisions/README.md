@@ -64,3 +64,4 @@ to `superseded by NNN`. That way the history shows what changed and why.
 | [023](023-zero-weight-shows-0.md)            | A weight of zero shows 0                                               | calculator |
 | [024](024-ruler-sheet.md)                    | Weights are edited in a bottom sheet with a flickable ruler            | ui         |
 | [025](025-clean-design.md)                   | The "Clean" design, paper and ink                                      | ui         |
+| [026](026-vercel-web-analytics.md)           | Analytics is Vercel Web Analytics: cookie-free, no consent banner      | data       |

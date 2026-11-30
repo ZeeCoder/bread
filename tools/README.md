@@ -55,6 +55,7 @@ only the phone-only screen's.
   in view, no horizontal overflow
 - `e2e/desktop.spec.ts`: a desktop, wide or narrow, gets the "open it on your phone" screen, in
   English and Hungarian
+- `e2e/analytics.spec.ts`: the Vercel Web Analytics script is on the page and no cookies are set
 - `e2e/screenshots.spec.ts`: not a check; see Screenshots
 
 `PW_BASE_URL=https://... pnpm exec playwright test e2e/calculator.spec.ts e2e/editor.spec.ts
