@@ -1,11 +1,13 @@
 import { use, useReducer, type ReactNode } from "react";
 import { Plus } from "lucide-react";
 import { LanguageContext } from "@/language-context";
+import { cn } from "@/lib/utils";
 import { defaultRecipe } from "@/recipe/default-recipe";
 import { summarizeRecipe } from "@/recipe/recipe";
 import { recipeReducer } from "@/recipe/reducer";
 import HydrationBar from "@/calculator/hydration-bar";
 import IngredientRow from "@/calculator/ingredient-row";
+import { useReorder } from "@/calculator/use-reorder";
 
 const MULTIPLIERS = [
   { multiplier: 0.25, label: "¼" },
@@ -31,6 +33,10 @@ const Calculator = ({ footer }: { footer?: ReactNode }) => {
   const { rows, flour, water, hydration, minHydration } = summarizeRecipe(recipe);
   const waterIngredient = recipe.find(({ type }) => type === "water");
   const dough = rows.at(-1)?.scaleWeight ?? 0;
+  const reorder = useReorder(
+    recipe.map(({ id }) => id),
+    (id, to) => dispatch({ type: "move", id, to }),
+  );
 
   return (
     <>
@@ -42,32 +48,43 @@ const Calculator = ({ footer }: { footer?: ReactNode }) => {
           </span>
         </div>
 
-        <ul className="divide-y divide-border border-y border-border">
-          {rows.map(({ ingredient: { id, type, label, name }, grams, scaleWeight, percentage }) => (
-            <IngredientRow
-              key={id}
-              type={type}
-              label={name?.trim() || trans[label]}
-              weight={grams}
-              scaleWeight={scaleWeight}
-              percentage={formatPercentage(percentage)}
-              hydration={hydration}
-              onChange={(weight) => dispatch({ type: "setWeight", id, weight })}
-              // Only flours can be removed or renamed.
-              onRemove={
-                type === "flour" ? () => dispatch({ type: "removeIngredient", id }) : undefined
-              }
-              rename={
-                type === "flour"
-                  ? {
-                      name: name ?? "",
-                      placeholder: trans[label],
-                      onChange: (next) => dispatch({ type: "rename", id, name: next }),
-                    }
-                  : undefined
-              }
-            />
-          ))}
+        <ul
+          ref={reorder.list}
+          className={cn(
+            "divide-y divide-border border-y border-border",
+            reorder.dragging !== undefined && "select-none",
+          )}
+        >
+          {rows.map(
+            ({ ingredient: { id, type, label, name }, grams, scaleWeight, percentage }, index) => (
+              <IngredientRow
+                key={id}
+                handle={reorder.handleProps(id)}
+                dragging={reorder.dragging === id}
+                style={reorder.rowStyle(index)}
+                type={type}
+                label={name?.trim() || trans[label]}
+                weight={grams}
+                scaleWeight={scaleWeight}
+                percentage={formatPercentage(percentage)}
+                hydration={hydration}
+                onChange={(weight) => dispatch({ type: "setWeight", id, weight })}
+                // Only flours can be removed or renamed.
+                onRemove={
+                  type === "flour" ? () => dispatch({ type: "removeIngredient", id }) : undefined
+                }
+                rename={
+                  type === "flour"
+                    ? {
+                        name: name ?? "",
+                        placeholder: trans[label],
+                        onChange: (next) => dispatch({ type: "rename", id, name: next }),
+                      }
+                    : undefined
+                }
+              />
+            ),
+          )}
         </ul>
 
         <button

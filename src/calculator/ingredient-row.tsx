@@ -1,4 +1,5 @@
-import { use, useId, useState } from "react";
+import { use, useId, useState, type CSSProperties, type HTMLAttributes } from "react";
+import { GripVertical } from "lucide-react";
 import { LanguageContext } from "@/language-context";
 import type { IngredientType } from "@/recipe/recipe";
 import { cn } from "@/lib/utils";
@@ -14,12 +15,18 @@ type Props = {
   onChange: (weight: number) => void;
   onRemove?: () => void;
   rename?: Rename;
+  /** The drag handle's events, for reordering (task 009). */
+  handle: HTMLAttributes<HTMLButtonElement>;
+  /** Set while this row is dragged. */
+  dragging?: boolean;
+  style?: CSSProperties;
 };
 
 /**
  * One ingredient: a dot for what it is, the name with its baker's percentage and what the scale
  * reads after it, and the weight, big, as a button that opens the weight editor. A flour is
- * removed (decision 025) and renamed (task 006) from the editor.
+ * removed (decision 025) and renamed (task 006) from the editor. The grip on the left drags the
+ * row to another place (task 009).
  */
 const IngredientRow = ({
   type,
@@ -31,13 +38,36 @@ const IngredientRow = ({
   onChange,
   onRemove,
   rename,
+  handle,
+  dragging = false,
+  style,
 }: Props) => {
   const { trans } = use(LanguageContext);
   const id = useId();
   const [open, setOpen] = useState(false);
 
   return (
-    <li data-testid="ingredient" className="flex min-h-16 items-center gap-3 py-2">
+    <li
+      data-testid="ingredient"
+      className={cn(
+        "relative flex min-h-16 items-center gap-3 bg-background py-2",
+        dragging && "z-10 shadow-lg",
+      )}
+      style={style}
+    >
+      {/* Wider than it looks: a 44 px target reaching into the page's margin. */}
+      <button
+        type="button"
+        aria-label={`${trans.move} ${label}`}
+        data-testid="drag-handle"
+        className={cn(
+          "-mr-3 -ml-5 flex h-11 w-11 shrink-0 cursor-grab touch-none items-center justify-center rounded-lg text-muted-foreground/60 select-none",
+          dragging && "cursor-grabbing text-foreground",
+        )}
+        {...handle}
+      >
+        <GripVertical className="size-4" />
+      </button>
       <span
         aria-hidden
         className={cn(

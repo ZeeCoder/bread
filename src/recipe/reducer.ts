@@ -6,6 +6,8 @@ export type RecipeAction =
   | { type: "rename"; id: number; name: string }
   | { type: "addFlour" }
   | { type: "removeIngredient"; id: number }
+  /** Puts an ingredient at index `to`, counted in the recipe it ends up in. */
+  | { type: "move"; id: number; to: number }
   | { type: "multiply"; multiplier: number };
 
 export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
@@ -29,10 +31,14 @@ export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
     }
     case "addFlour": {
       const id = Math.max(0, ...recipe.map((ingredient) => ingredient.id)) + 1;
-      // It joins the other flours, which are weighed before the salt and the water (decision 020).
-      const next = recipe.findIndex(({ type }) => type === "salt" || type === "water");
+      // It joins the other flours, after the last of them, wherever they were moved (decision 020,
+      // task 009). With none left, it goes before the salt and the water.
+      const lastFlour = recipe.findLastIndex(({ type }) => type === "flour");
+      const saltOrWater = recipe.findIndex(({ type }) => type === "salt" || type === "water");
+      const at =
+        lastFlour !== -1 ? lastFlour + 1 : saltOrWater !== -1 ? saltOrWater : recipe.length;
 
-      return recipe.toSpliced(next === -1 ? recipe.length : next, 0, {
+      return recipe.toSpliced(at, 0, {
         id,
         type: "flour",
         label: "flour",
@@ -41,6 +47,13 @@ export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
     }
     case "removeIngredient":
       return recipe.filter((ingredient) => ingredient.id !== action.id);
+    case "move": {
+      const from = recipe.findIndex((ingredient) => ingredient.id === action.id);
+      const to = Math.min(Math.max(0, action.to), recipe.length - 1);
+      if (from === -1 || from === to) return recipe;
+
+      return recipe.toSpliced(from, 1).toSpliced(to, 0, recipe[from]);
+    }
     case "multiply":
       return recipe.map((ingredient) => ({
         ...ingredient,

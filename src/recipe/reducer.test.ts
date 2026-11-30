@@ -86,4 +86,28 @@ describe("recipeReducer", () => {
       expect(weights(recipe)).toEqual(weights(defaultRecipe).map((weight) => weight * product));
     },
   );
+
+  test("adds a flour after the last flour, wherever it was moved", () => {
+    const moved = recipeReducer(defaultRecipe, { type: "move", id: 6, to: 0 });
+    const recipe = recipeReducer(moved, { type: "addFlour" });
+
+    expect(ids(recipe)).toEqual([6, 1, 2, 3, 4, 7, 5]);
+  });
+
+  test.each([
+    [1, 3, [2, 3, 4, 1, 5, 6]],
+    [6, 0, [6, 1, 2, 3, 4, 5]],
+    [3, 1, [1, 3, 2, 4, 5, 6]],
+    [6, 99, [1, 2, 3, 4, 5, 6]],
+    [2, -1, [2, 1, 3, 4, 5, 6]],
+  ])("moves ingredient %i to index %i", (id, to, order) => {
+    const recipe = recipeReducer(defaultRecipe, { type: "move", id, to });
+
+    expect(ids(recipe)).toEqual(order);
+    expect(summarizeRecipe(recipe).hydration).toBe(summarizeRecipe(defaultRecipe).hydration);
+  });
+
+  test("leaves the recipe as it is when moving an ingredient to its own place", () => {
+    expect(recipeReducer(defaultRecipe, { type: "move", id: 3, to: 2 })).toBe(defaultRecipe);
+  });
 });

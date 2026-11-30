@@ -79,9 +79,27 @@ for (const capture of ["screenshots", "video"] as const) {
     await pause();
     await shot("04-flour-swapped");
 
+    // Dragging the salt up by its grip, slowly, held halfway (task 009).
+    await page.evaluate(() => window.scrollTo(0, 0));
+    const grip = async (label: string) => {
+      const box = (await page.getByRole("button", { name: `Move ${label}` }).boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    const salt = await grip("Salt");
+    const plain = await grip("Plain Flour");
+    const drag = await finger(page);
+    await drag.down(salt);
+    await drag.move({ x: salt.x, y: plain.y - 10 }, { steps: 30, delay: 30 });
+    await pause();
+    // A viewport screenshot: a full-page one would resize the page mid-drag.
+    if (capture === "screenshots") await page.screenshot({ path: `${dir}/05-dragging.png` });
+    await drag.up();
+    await pause();
+    await shot("05-reordered");
+
     await page.getByRole("button", { name: "Switch language to HU" }).click();
     await pause();
-    await shot("05-hungarian");
+    await shot("06-hungarian");
 
     if (capture === "video") await page.screencast.stop();
   });
