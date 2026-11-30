@@ -65,3 +65,156 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
 }
+
+/* ---- Redesign prototypes (task 015). The design is chosen with ?design= ---- */
+
+:root[data-design="clean"] {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.006 85);
+  --foreground: oklch(0.22 0.012 60);
+  --card: oklch(1 0 0);
+  --primary: oklch(0.22 0.012 60);
+  --primary-foreground: oklch(0.985 0.006 85);
+  --secondary: oklch(0.95 0.008 80);
+  --muted: oklch(0.95 0.008 80);
+  --muted-foreground: oklch(0.52 0.015 60);
+  --accent: oklch(0.95 0.008 80);
+  --border: oklch(0.91 0.01 80);
+  --input: oklch(0.91 0.01 80);
+  --ring: oklch(0.6 0.13 245);
+  --flour: oklch(0.86 0.08 80);
+  --water: oklch(0.62 0.14 245);
+}
+
+:root[data-design="bold"] {
+  --radius: 1rem;
+  --background: oklch(0.96 0.035 90);
+  --foreground: oklch(0.17 0.02 50);
+  --card: oklch(0.96 0.035 90);
+  --primary: oklch(0.17 0.02 50);
+  --primary-foreground: oklch(0.96 0.035 90);
+  --secondary: oklch(0.88 0.15 92);
+  --muted-foreground: oklch(0.35 0.02 50);
+  --border: oklch(0.17 0.02 50);
+  --input: oklch(0.17 0.02 50);
+  --ring: oklch(0.58 0.24 265);
+  --water: oklch(0.58 0.24 265);
+  --flour: oklch(0.88 0.15 92);
+  --bold-starter: oklch(0.82 0.13 345);
+  --bold-flour: oklch(0.88 0.16 92);
+  --bold-salt: oklch(0.9 0.1 175);
+  --bold-water: oklch(0.58 0.24 265);
+}
+
+:root[data-design="wild"] {
+  --radius: 1.25rem;
+  --background: oklch(0.19 0.025 45);
+  --foreground: oklch(0.94 0.03 80);
+  --card: oklch(0.24 0.03 45);
+  --primary: oklch(0.88 0.17 92);
+  --primary-foreground: oklch(0.19 0.025 45);
+  --secondary: oklch(0.3 0.03 45);
+  --secondary-foreground: oklch(0.94 0.03 80);
+  --muted-foreground: oklch(0.75 0.03 70);
+  --border: oklch(0.4 0.03 50);
+  --input: oklch(0.4 0.03 50);
+  --ring: oklch(0.8 0.1 240);
+  --water: oklch(0.8 0.1 240);
+  --flour: oklch(0.88 0.17 92);
+}
+
+/* The weight editor's sheet takes on each design's type, and its light fields suit the dark. */
+:root[data-design="clean"] [data-slot="sheet-content"] {
+  font-family: "Inter Variable", sans-serif;
+  border-top-width: 1px;
+  border-color: var(--border);
+}
+:root[data-design="bold"] [data-slot="sheet-content"] {
+  font-family: "Bricolage Grotesque Variable", sans-serif;
+  border-top-width: 3px;
+}
+:root[data-design="wild"] [data-slot="sheet-content"] {
+  font-family: "Fraunces Variable", serif;
+  border-color: oklch(1 0 0 / 0.25);
+}
+:root[data-design="wild"] [data-slot="sheet-content"] input,
+:root[data-design="wild"] [data-testid="ruler"] {
+  background: oklch(1 0 0 / 0.08);
+}
+
+.wild-grain {
+  background-image:
+    radial-gradient(ellipse at 50% -10%, oklch(0.32 0.06 60 / 0.8), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wild-flour {
+  background:
+    radial-gradient(circle, oklch(0.7 0.04 70 / 0.5) 0.8px, transparent 1.2px) 0 0 / 9px 9px,
+    radial-gradient(circle, oklch(0.75 0.04 70 / 0.4) 0.8px, transparent 1.2px) 4px 5px / 13px 13px,
+    oklch(0.95 0.025 85);
+}
+.wild-rye {
+  background:
+    radial-gradient(circle, oklch(0.3 0.03 50 / 0.6) 1px, transparent 1.5px) 0 0 / 8px 8px,
+    radial-gradient(circle, oklch(0.75 0.03 70 / 0.35) 0.8px, transparent 1.3px) 3px 4px / 11px 11px,
+    oklch(0.5 0.045 55);
+}
+.wild-wholemeal {
+  background:
+    radial-gradient(ellipse 2px 1px, oklch(0.4 0.06 50 / 0.7), transparent) 0 0 / 10px 7px,
+    radial-gradient(circle, oklch(0.45 0.06 50 / 0.5) 1px, transparent 1.5px) 5px 3px / 12px 12px,
+    oklch(0.74 0.07 70);
+}
+.wild-starter {
+  background:
+    radial-gradient(
+        circle at 30% 40%,
+        oklch(1 0 0 / 0.7) 2px,
+        oklch(0.8 0.05 80 / 0.6) 3px,
+        transparent 4px
+      )
+      0 0 / 23px 19px,
+    radial-gradient(
+        circle at 60% 60%,
+        oklch(1 0 0 / 0.6) 4px,
+        oklch(0.8 0.05 80 / 0.5) 5px,
+        transparent 6px
+      )
+      7px 3px / 41px 37px,
+    radial-gradient(circle, oklch(1 0 0 / 0.5) 1px, transparent 2px) 3px 9px / 11px 13px,
+    oklch(0.88 0.06 85);
+}
+.wild-salt {
+  background:
+    conic-gradient(
+        from 45deg,
+        oklch(1 0 0) 25%,
+        oklch(0.9 0.01 240) 25% 50%,
+        oklch(1 0 0) 50% 75%,
+        oklch(0.94 0.01 240) 75%
+      )
+      0 0 / 10px 10px,
+    oklch(0.97 0.005 240);
+}
+.wild-water {
+  background: linear-gradient(to bottom, oklch(0.72 0.12 235 / 0.95), oklch(0.5 0.14 250 / 0.95));
+}
+.wild-water::before {
+  content: "";
+  position: absolute;
+  inset: -7px -2px auto;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8'%3E%3Cpath d='M0 8 Q 10 0 20 4 T 40 4 V 8 Z' fill='%2387c3f5'/%3E%3C/svg%3E")
+    repeat-x 0 0 / 40px 8px;
+  animation: wild-wave 3s linear infinite;
+}
+@keyframes wild-wave {
+  to {
+    background-position-x: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wild-water::before {
+    animation: none;
+  }
+}

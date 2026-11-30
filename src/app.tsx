@@ -5,13 +5,20 @@ import { LanguageContext } from "@/language-context";
 import { Button } from "@/components/ui/button";
 import { DESKTOP_QUERY, useMediaQuery } from "@/lib/use-media-query";
 import OpenOnPhone from "@/open-on-phone";
+import Designs from "@/designs/designs";
 
 const App = () => {
-  const { trans } = use(LanguageContext);
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
 
   // The app is for phones only (decision 022).
   if (isDesktop) return <OpenOnPhone />;
+
+  return <Designs current={<Current />} />;
+};
+
+/** The design as it is before task 015. */
+const Current = () => {
+  const { trans } = use(LanguageContext);
 
   return (
     <div className="relative pt-[max(0.75rem,env(safe-area-inset-top))] pr-[env(safe-area-inset-right)] pb-5 pl-[env(safe-area-inset-left)]">

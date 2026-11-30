@@ -1,5 +1,5 @@
 import { use, useId } from "react";
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { LanguageContext } from "@/language-context";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
@@ -16,6 +16,8 @@ type Props = {
   percentage: string;
   hydration: number | null;
   onChange: (weight: number) => void;
+  /** When given, the sheet offers to remove the ingredient (redesign prototypes). */
+  onRemove?: () => void;
 };
 
 /**
@@ -30,6 +32,7 @@ const WeightEditor = ({
   percentage,
   hydration,
   onChange,
+  onRemove,
 }: Props) => {
   const { trans } = use(LanguageContext);
   const id = useId();
@@ -72,6 +75,20 @@ const WeightEditor = ({
         <Ruler label={label} value={weight} onChange={onChange} />
         <SheetDescription className="text-center text-sm">{trans.slideOrType}</SheetDescription>
         <div className="flex gap-2">
+          {onRemove && (
+            <Button
+              size="icon-lg"
+              variant="secondary"
+              aria-label={`${trans.remove} ${label}`}
+              className="size-11 text-destructive"
+              onClick={() => {
+                onOpenChange(false);
+                onRemove();
+              }}
+            >
+              <Trash2 strokeWidth={2.5} />
+            </Button>
+          )}
           <Button
             size="icon-lg"
             variant="secondary"
