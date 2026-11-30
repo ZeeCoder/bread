@@ -4,10 +4,14 @@ import { expect, type Page } from "@playwright/test";
 export const weight = (page: Page, label: string) =>
   page.getByTestId("ingredient").getByRole("button", { name: label, exact: true });
 
-/** The weight editor's sheet, and the field in it where the grams are typed. */
+/** The weight editor's sheet, the field in it where the grams are typed, and a flour's name. */
 export const editor = (page: Page) => {
   const dialog = page.getByRole("dialog");
-  return { dialog, field: dialog.getByRole("textbox") };
+  return {
+    dialog,
+    field: dialog.getByTestId("editor-weight"),
+    name: dialog.getByRole("textbox", { name: "Name" }),
+  };
 };
 
 /** Opens the editor of the `nth` ingredient called `label`, types `grams` and closes it. */

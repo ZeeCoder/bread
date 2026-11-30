@@ -41,7 +41,7 @@ then fails the check.
 only the phone-only screen's.
 
 - `e2e/calculator.spec.ts`: the default recipe's totals, editing, the starter split, multiplying,
-  removing and adding flour, the language toggle and that it survives a reload
+  removing, adding and renaming flours, the language toggle and that it survives a reload
 - `e2e/editor.spec.ts`: the weight editor (decision 024): a flick on the ruler glides on, typing,
   the ruler's keys, −1/+1 g, Hungarian. `e2e/weights.ts` has the helpers every spec uses to open
   the editor and set a weight
@@ -86,7 +86,7 @@ what is live may be broken: fix it or revert. Run the checks locally before push
 ## Screenshots
 
 `pnpm screenshots` walks through the app on a phone (default recipe, the weight editor flicked and
-typed, editing water, dragging the water, doubling, swapping a flour, Hungarian) and writes PNGs and `walkthrough.webm` to
+typed, editing water, dragging the water, doubling, swapping and renaming a flour, Hungarian) and writes PNGs and `walkthrough.webm` to
 `e2e/artifacts/mobile/`, and shoots the desktop's "open it on your phone" screen, English and
 Hungarian, into `e2e/artifacts/desktop/` (both git-ignored). Send them to the user with
 SendUserFile.

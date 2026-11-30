@@ -179,6 +179,40 @@ test("added flours are edited and removed independently", async ({ page }) => {
   await expect(page.getByTestId("flour-total")).toHaveText("Flour 625g");
 });
 
+test("a flour can be renamed in its editor; a blank name shows the default", async ({ page }) => {
+  const labels = page.getByTestId("ingredient").locator("label");
+  await page.getByRole("button", { name: "Add Flour" }).click();
+  await weight(page, "Flour").click();
+  const { dialog, name } = editor(page);
+  await expect(name).toHaveValue("");
+  await expect(name).toHaveAttribute("placeholder", "Flour");
+
+  await name.fill("Spelt");
+  await expect(labels.nth(4)).toHaveText("Spelt");
+  await name.press("Enter");
+  await dialog.getByRole("button", { name: "Done" }).click();
+  await setWeight(page, "Spelt", "50");
+  await expect(page.getByTestId("flour-total")).toHaveText("Flour 650g");
+
+  // A custom name stays as typed in Hungarian; the other flours' names are translated.
+  await page.getByRole("button", { name: "Switch language to HU" }).click();
+  await expect(labels.nth(1)).toHaveText("Finomliszt");
+  await expect(labels.nth(4)).toHaveText("Spelt");
+  await page.getByRole("button", { name: "Switch language to EN" }).click();
+
+  // The default flours can be renamed too, and a blank name goes back to the default.
+  await weight(page, "Rye Flour").click();
+  await name.fill("Dark Rye");
+  await expect(labels.nth(2)).toHaveText("Dark Rye");
+  await name.fill(" ");
+  await expect(labels.nth(2)).toHaveText("Rye Flour");
+  await page.keyboard.press("Escape");
+
+  // Water, salt and the starter keep their names.
+  await weight(page, "Water").click();
+  await expect(name).toHaveCount(0);
+});
+
 test("ingredient rows line up", async ({ page }) => {
   // A long weight in one row must not shift its columns away from the others.
   await setWeight(page, "Water", "99999");

@@ -3,6 +3,7 @@ import { waterForHydration, type Recipe } from "@/recipe/recipe";
 export type RecipeAction =
   | { type: "setWeight"; id: number; weight: number }
   | { type: "setHydration"; hydration: number }
+  | { type: "rename"; id: number; name: string }
   | { type: "addFlour" }
   | { type: "removeIngredient"; id: number }
   | { type: "multiply"; multiplier: number };
@@ -12,6 +13,10 @@ export const recipeReducer = (recipe: Recipe, action: RecipeAction): Recipe => {
     case "setWeight":
       return recipe.map((ingredient) =>
         ingredient.id === action.id ? { ...ingredient, weight: action.weight } : ingredient,
+      );
+    case "rename":
+      return recipe.map((ingredient) =>
+        ingredient.id === action.id ? { ...ingredient, name: action.name } : ingredient,
       );
     case "setHydration": {
       // Only the water changes: the flours, the starter and the salt stay as they are.

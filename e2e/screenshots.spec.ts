@@ -1,6 +1,6 @@
 import { test } from "@playwright/test";
 import { finger } from "./touch";
-import { editor, setWeight, weight, removeFlour } from "./weights";
+import { editor, weight, removeFlour } from "./weights";
 
 // Captures screenshots and a video walkthrough into e2e/artifacts/<project>/.
 // Run with `pnpm screenshots`. Not a correctness test; see calculator.spec.ts.
@@ -70,7 +70,12 @@ for (const capture of ["screenshots", "video"] as const) {
     await removeFlour(page, "Rye Flour");
     await pause();
     await page.getByRole("button", { name: "Add Flour" }).click();
-    await setWeight(page, "Flour", "150");
+    await weight(page, "Flour").click();
+    await editor(page).name.fill("Spelt");
+    await pause();
+    await shot("04-flour-renamed");
+    await editor(page).field.fill("150");
+    await editor(page).dialog.getByRole("button", { name: "Done" }).click();
     await pause();
     await shot("04-flour-swapped");
 

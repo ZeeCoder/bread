@@ -8,6 +8,8 @@ export type Ingredient = {
   type: IngredientType;
   /** A key in `translations.ts`. */
   label: string;
+  /** What the user called it, shown instead of the label when it isn't blank. */
+  name?: string;
   /**
    * Grams, kept exact so that scaling can be undone: a multiplier can leave a fraction.
    * Shown, and weighed, as whole grams.

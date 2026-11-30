@@ -43,19 +43,28 @@ const Calculator = ({ footer }: { footer?: ReactNode }) => {
         </div>
 
         <ul className="divide-y divide-border border-y border-border">
-          {rows.map(({ ingredient: { id, type, label }, grams, scaleWeight, percentage }) => (
+          {rows.map(({ ingredient: { id, type, label, name }, grams, scaleWeight, percentage }) => (
             <IngredientRow
               key={id}
               type={type}
-              label={trans[label]}
+              label={name?.trim() || trans[label]}
               weight={grams}
               scaleWeight={scaleWeight}
               percentage={formatPercentage(percentage)}
               hydration={hydration}
               onChange={(weight) => dispatch({ type: "setWeight", id, weight })}
+              // Only flours can be removed or renamed.
               onRemove={
-                // Only flours can be removed.
                 type === "flour" ? () => dispatch({ type: "removeIngredient", id }) : undefined
+              }
+              rename={
+                type === "flour"
+                  ? {
+                      name: name ?? "",
+                      placeholder: trans[label],
+                      onChange: (next) => dispatch({ type: "rename", id, name: next }),
+                    }
+                  : undefined
               }
             />
           ))}

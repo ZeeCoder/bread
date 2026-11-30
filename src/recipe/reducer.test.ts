@@ -13,6 +13,19 @@ describe("recipeReducer", () => {
     expect(weights(recipe)).toEqual([150, 375, 75, 75, 15, 420]);
   });
 
+  test("renames one ingredient, keeping its label", () => {
+    const recipe = recipeReducer(defaultRecipe, { type: "rename", id: 3, name: "Spelt" });
+
+    expect(recipe[2]).toEqual({
+      id: 3,
+      type: "flour",
+      label: "ryeFlour",
+      name: "Spelt",
+      weight: 75,
+    });
+    expect(recipe.filter(({ name }) => name !== undefined)).toHaveLength(1);
+  });
+
   test("sets the hydration by changing the water alone", () => {
     const recipe = recipeReducer(defaultRecipe, { type: "setHydration", hydration: 80 });
 

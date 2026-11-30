@@ -2,7 +2,7 @@ import { use, useId, useState } from "react";
 import { LanguageContext } from "@/language-context";
 import type { IngredientType } from "@/recipe/recipe";
 import { cn } from "@/lib/utils";
-import WeightEditor from "@/calculator/weight-editor";
+import WeightEditor, { type Rename } from "@/calculator/weight-editor";
 
 type Props = {
   type: IngredientType;
@@ -13,12 +13,13 @@ type Props = {
   hydration: number | null;
   onChange: (weight: number) => void;
   onRemove?: () => void;
+  rename?: Rename;
 };
 
 /**
  * One ingredient: a dot for what it is, the name with its baker's percentage and what the scale
  * reads after it, and the weight, big, as a button that opens the weight editor. A flour is
- * removed from the editor (decision 025).
+ * removed (decision 025) and renamed (task 006) from the editor.
  */
 const IngredientRow = ({
   type,
@@ -29,6 +30,7 @@ const IngredientRow = ({
   hydration,
   onChange,
   onRemove,
+  rename,
 }: Props) => {
   const { trans } = use(LanguageContext);
   const id = useId();
@@ -77,6 +79,7 @@ const IngredientRow = ({
         hydration={hydration}
         onChange={onChange}
         onRemove={onRemove}
+        rename={rename}
       />
     </li>
   );
