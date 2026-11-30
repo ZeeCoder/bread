@@ -44,7 +44,7 @@ test.describe("ruler sheet", () => {
     await expect(page.getByTestId("editor-hydration")).toHaveText("Hydration: 81%");
     await page.screenshot({ path: `${SHOTS}/sheet-typed.png` });
     await page.getByRole("button", { name: "Done" }).tap();
-    await expect(page.getByTestId("water-total")).toHaveText("Water: 487g");
+    await expect(page.getByTestId("water-total")).toHaveText("Water 487g");
   });
 });
 

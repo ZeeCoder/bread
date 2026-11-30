@@ -50,8 +50,9 @@ already decided there.
   the changes to a recipe (set a weight or the hydration, add or remove a flour, multiply);
   `default-recipe.ts` is the recipe the app opens with (`e2e/calculator.spec.ts` checks its totals).
   Unit tests sit beside them
-- `src/calculator/`: the calculator's components. `calculator.tsx` the screen, `ingredient-row.tsx`
-  one ingredient's row, `hydration-bar.tsx` the bar whose water is dragged to set the hydration.
+- `src/calculator/`: the calculator's components. `calculator.tsx` the screen (the "Clean" design,
+  decision 025), `ingredient-row.tsx` one ingredient's row, `hydration-bar.tsx` the slider whose
+  water is dragged to set the hydration.
   Tapping a row's weight opens `weight-editor.tsx` (decision 024): a bottom sheet with a typed field
   (`weight-input.tsx`, digits only) and `ruler.tsx`, whose flick-and-glide is `use-fling.ts`
 - `src/open-on-phone.tsx`: what a desktop gets instead of the calculator (decision 022); the test
@@ -59,8 +60,8 @@ already decided there.
 - `src/translations.ts`: every UI string, English and Hungarian. Add both when adding text
 - `src/components/ui/`: shadcn/ui components, generated (`pnpm dlx shadcn@latest add ...`). Keep
   edits there small; oxlint skips the folder
-- `src/index.css`: the Tailwind theme. Colours are CSS variables (`--flour`, `--water`, `--add`,
-  `--multiply`, ...) mapped to Tailwind classes (`bg-flour`, ...)
+- `src/index.css`: the Tailwind theme. Colours are CSS variables (`--flour`, `--water`, ...)
+  mapped to Tailwind classes (`bg-flour`, ...); the font is Inter (`@fontsource-variable/inter`)
 
 ## Working with the code
 

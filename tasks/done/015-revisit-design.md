@@ -53,4 +53,12 @@ flour, the touch drag, the 320 px phone rules) and writes screenshots to `e2e/ar
 Picks made in the prototypes, open to change: percentages show one decimal (62.5%); the total
 dough weight is shown; the scale reading is "on the scale" and scaling is "more or less bread";
 Clean and Wild remove a flour from the weight editor (a trash button, new `onRemove` prop),
-Bold inline; the footer is one line. Waiting on the user's pick before building one on master.
+Bold inline; the footer is one line.
+
+## Outcome
+
+The user picked Clean (decision 025, superseding 003). Built into `src/calculator/` (the screen,
+the row, the hydration slider) and `src/app.tsx` (header and footer), with the theme and Inter in
+`src/index.css`. The weight editor got an `onRemove` prop for removing a flour. The e2e tests now
+remove flours through the editor (`removeFlour` in `e2e/weights.ts`) and read the totals without a
+colon ("Water 435g"). The prototypes of Bold and Wild stay on the `redesign-prototypes` branch.

@@ -47,8 +47,8 @@ test("dragging the water sets the hydration by its weight", async ({ page }) => 
   await drag(page, 10);
   await expect(hydration(page)).toHaveText("83%");
   await expect(water(page)).toHaveText("423");
-  await expect(page.getByTestId("water-total")).toHaveText("Water: 498g");
-  await expect(page.getByTestId("flour-total")).toHaveText("Flour: 600g");
+  await expect(page.getByTestId("water-total")).toHaveText("Water 498g");
+  await expect(page.getByTestId("flour-total")).toHaveText("Flour 600g");
   await expect(page.getByTestId("scale-weight").last()).toHaveText("1113g");
 
   await drag(page, -20);
@@ -61,7 +61,7 @@ test("dragging stops with no water and with the bar full", async ({ page }) => {
   await drag(page, -45);
   await expect(hydration(page)).toHaveText("13%");
   await expect(water(page)).toHaveText("0");
-  await expect(page.getByTestId("water-total")).toHaveText("Water: 75g");
+  await expect(page.getByTestId("water-total")).toHaveText("Water 75g");
 
   await drag(page, 48);
   await drag(page, 48);

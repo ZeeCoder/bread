@@ -1,9 +1,11 @@
-import { useId, useState } from "react";
-import { Minus } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { use, useId, useState } from "react";
+import { LanguageContext } from "@/language-context";
+import type { IngredientType } from "@/recipe/recipe";
+import { cn } from "@/lib/utils";
 import WeightEditor from "@/calculator/weight-editor";
 
 type Props = {
+  type: IngredientType;
   label: string;
   weight: number;
   scaleWeight: number;
@@ -14,12 +16,12 @@ type Props = {
 };
 
 /**
- * Two lines per ingredient, so the weight gets real width. Tapping it opens the weight editor.
- *   [label ............. ] [−]
- *   [input   ] [scale / %] [−]
- * The columns belong to the parent grid (`calculator.tsx`), so rows line up with each other.
+ * One ingredient: a dot for what it is, the name with its baker's percentage and what the scale
+ * reads after it, and the weight, big, as a button that opens the weight editor. A flour is
+ * removed from the editor (decision 025).
  */
 const IngredientRow = ({
+  type,
   label,
   weight,
   scaleWeight,
@@ -28,26 +30,44 @@ const IngredientRow = ({
   onChange,
   onRemove,
 }: Props) => {
+  const { trans } = use(LanguageContext);
   const id = useId();
   const [open, setOpen] = useState(false);
 
   return (
-    <div
-      data-testid="ingredient"
-      className="col-span-full grid grid-cols-subgrid items-center gap-y-1 px-2.5 py-2.5 [grid-template-areas:'label_label_remove'_'input_weight_remove'] odd:bg-black/5"
-    >
-      <label htmlFor={id} className="truncate font-bold [grid-area:label]">
-        {label}
-      </label>
-      <button
-        id={id}
-        type="button"
-        data-testid="weight"
-        className="flex h-11 items-center rounded-md bg-white/40 px-3 text-left text-xl tabular-nums [grid-area:input]"
-        onClick={() => setOpen(true)}
-      >
-        {weight}
-      </button>
+    <li data-testid="ingredient" className="flex min-h-16 items-center gap-3 py-2">
+      <span
+        aria-hidden
+        className={cn(
+          "size-2.5 shrink-0 rounded-full",
+          type === "water" && "bg-water",
+          type === "flour" && "bg-flour",
+          type === "starter" && "bg-[linear-gradient(90deg,var(--flour)_50%,var(--water)_50%)]",
+          type === "salt" && "border border-foreground/40",
+        )}
+      />
+      <div className="min-w-0 flex-1">
+        <label htmlFor={id} className="block truncate font-medium">
+          {label}
+        </label>
+        <div className="text-[13px] text-muted-foreground tabular-nums">
+          <span data-testid="percentage">{percentage}</span>
+          <span aria-hidden> · </span>
+          <span data-testid="scale-weight">{scaleWeight}g</span> {trans.onScale}
+        </div>
+      </div>
+      <div className="flex items-baseline">
+        <button
+          id={id}
+          type="button"
+          data-testid="weight"
+          className="h-11 min-w-16 rounded-lg px-2 text-right text-2xl font-semibold tabular-nums active:bg-secondary"
+          onClick={() => setOpen(true)}
+        >
+          {weight}
+        </button>
+        <span className="text-muted-foreground">g</span>
+      </div>
       <WeightEditor
         open={open}
         onOpenChange={setOpen}
@@ -56,27 +76,9 @@ const IngredientRow = ({
         percentage={percentage}
         hydration={hydration}
         onChange={onChange}
+        onRemove={onRemove}
       />
-      <div className="flex flex-col items-end font-bold whitespace-nowrap tabular-nums [grid-area:weight]">
-        <span data-testid="scale-weight">{scaleWeight}g</span>
-        <span data-testid="percentage" className="text-sm font-normal italic opacity-60">
-          ({percentage})
-        </span>
-      </div>
-      <div className="[grid-area:remove]">
-        {onRemove && (
-          <Button
-            variant="destructive"
-            size="icon-lg"
-            aria-label={`Remove ${label}`}
-            className="size-11"
-            onClick={onRemove}
-          >
-            <Minus strokeWidth={3} />
-          </Button>
-        )}
-      </div>
-    </div>
+    </li>
   );
 };
 

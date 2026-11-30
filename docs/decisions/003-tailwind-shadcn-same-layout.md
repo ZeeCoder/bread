@@ -2,7 +2,7 @@
 title: Restyle with Tailwind and shadcn/ui, keeping the layout
 date: 2026-11-29
 area: ui
-status: accepted
+status: superseded by 025
 ---
 
 The old styles were one plain stylesheet, `src/styles.css`. The user wanted Tailwind with shadcn: "rewrite of the style is ok,

@@ -1,31 +1,29 @@
 @import "tailwindcss";
 
-/* Warm "sourdough" palette, kept close to the original app colours. */
+/* Paper and ink (decision 025): warm off-white, near-black type, one blue for water. */
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.86 0.06 50); /* #f0c5ad */
-  --foreground: oklch(0.24 0.03 45);
-  --card: oklch(0.9 0.045 52);
+  --radius: 0.75rem;
+  --background: oklch(0.985 0.006 85);
+  --foreground: oklch(0.22 0.012 60);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.46 0.06 45); /* #86604a */
-  --primary-foreground: oklch(0.98 0.01 60);
-  --secondary: oklch(0.8 0.055 50);
+  --primary: oklch(0.22 0.012 60);
+  --primary-foreground: oklch(0.985 0.006 85);
+  --secondary: oklch(0.95 0.008 80);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.82 0.05 50);
-  --muted-foreground: oklch(0.45 0.04 45);
-  --accent: oklch(0.8 0.06 50);
+  --muted: oklch(0.95 0.008 80);
+  --muted-foreground: oklch(0.52 0.015 60);
+  --accent: oklch(0.95 0.008 80);
   --accent-foreground: var(--foreground);
   --destructive: oklch(0.56 0.2 27);
-  --border: oklch(0.76 0.05 48);
-  --input: oklch(0.74 0.05 48);
-  --ring: oklch(0.46 0.06 45);
+  --border: oklch(0.91 0.01 80);
+  --input: oklch(0.91 0.01 80);
+  --ring: oklch(0.6 0.13 245);
 
-  --flour: oklch(0.83 0.09 75); /* #e8bf84 */
-  --water: oklch(0.67 0.13 255); /* #669be8 */
-  --add: oklch(0.55 0.14 150);
-  --multiply: oklch(0.64 0.13 252);
+  --flour: oklch(0.86 0.08 80);
+  --water: oklch(0.62 0.14 245);
 }
 
 @theme inline {
@@ -53,8 +51,7 @@
   --color-ring: var(--ring);
   --color-flour: var(--flour);
   --color-water: var(--water);
-  --color-add: var(--add);
-  --color-multiply: var(--multiply);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {

@@ -88,7 +88,7 @@ test("the hydration summary stays in view under the rows", async ({ page }) => {
   await expect(page.getByTestId("hydration")).toBeInViewport();
   await setWeight(page, "Starter", "200");
   await expect(page.getByTestId("hydration")).toBeInViewport();
-  await expect(page.getByTestId("flour-total")).toHaveText("Flour: 625g");
+  await expect(page.getByTestId("flour-total")).toHaveText("Flour 625g");
 });
 
 test("has no horizontal overflow at 320px", async ({ page }) => {

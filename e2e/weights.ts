@@ -18,3 +18,12 @@ export const setWeight = async (page: Page, label: string, grams: string, nth = 
   await dialog.getByRole("button", { name: "Done" }).click();
   await expect(dialog).toBeHidden();
 };
+
+/** Removes the `nth` flour called `label`, from its weight editor (decision 025). */
+export const removeFlour = async (page: Page, label: string, nth = 0) => {
+  await weight(page, label).nth(nth).click();
+  await editor(page)
+    .dialog.getByRole("button", { name: `Remove ${label}` })
+    .click();
+  await expect(editor(page).dialog).toBeHidden();
+};

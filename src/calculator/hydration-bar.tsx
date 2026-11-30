@@ -30,8 +30,9 @@ type Gesture = {
 };
 
 /**
- * The water against the flour. Dragging sideways anywhere on it moves the water's edge along with
- * the finger, a percent of hydration at a time; a tap does nothing, and a vertical swipe scrolls.
+ * The water against the flour, as a slider. Dragging sideways anywhere on it moves the water's edge
+ * along with the finger, a percent of hydration at a time; a tap does nothing, and a vertical swipe
+ * scrolls. The number itself is shown above it, in the summary.
  * An invisible range input over it serves the keyboard and screen readers.
  */
 const HydrationBar = ({ label, hydration, min, water, onChange, onRestore }: Props) => {
@@ -40,8 +41,6 @@ const HydrationBar = ({ label, hydration, min, water, onChange, onRestore }: Pro
   // A typed weight can go past the full bar: dragging from there doesn't jump back to it.
   const max = Math.max(MAX, hydration);
   const width = Math.min(hydration, MAX);
-  // Where the grip passes the number in the middle, on bars as narrow as a 320px screen's.
-  const parted = width >= 44 && width <= 61;
 
   const start = (event: PointerEvent<HTMLDivElement>) => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -90,7 +89,7 @@ const HydrationBar = ({ label, hydration, min, water, onChange, onRestore }: Pro
   return (
     <div
       data-testid="hydration-bar"
-      className="relative mb-2 h-11 cursor-ew-resize touch-pan-y touch-pinch-zoom overflow-hidden rounded-md bg-flour select-none has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring"
+      className="relative mt-1 h-11 cursor-ew-resize touch-pan-y touch-pinch-zoom rounded-md select-none has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring"
       onPointerDown={start}
       onPointerMove={move}
       onPointerUp={end}
@@ -106,34 +105,25 @@ const HydrationBar = ({ label, hydration, min, water, onChange, onRestore }: Pro
         onChange={(event) => onChange(Number(event.target.value))}
         className="pointer-events-none absolute inset-0 size-full opacity-0"
       />
-      <div
-        className={cn(
-          "pointer-events-none h-full bg-water",
-          !dragging && "transition-[width] motion-reduce:transition-none",
-        )}
-        style={{ width: `${width}%` }}
-      />
-      {/* The grip, just inside the water's edge. It parts to clear the number. */}
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-flour/60">
+        <div
+          className={cn(
+            "h-full bg-water",
+            !dragging && "transition-[width] motion-reduce:transition-none",
+          )}
+          style={{ width: `${width}%` }}
+        />
+      </div>
+      {/* The knob at the water's edge, kept inside the bar. */}
       <div
         aria-hidden
         className={cn(
-          "pointer-events-none absolute flex w-1.5 flex-col justify-between *:bg-white/85",
-          parted
-            ? "inset-y-1 *:h-2.5 *:rounded-full"
-            : "inset-y-2.5 *:h-1/2 *:first:rounded-t-full *:last:rounded-b-full",
+          "pointer-events-none absolute top-1/2 size-6 -translate-1/2 rounded-full border border-border bg-white shadow-md",
+          dragging && "scale-110",
           !dragging && "transition-[left] motion-reduce:transition-none",
         )}
-        style={{ left: `max(0.375rem, calc(${width}% - 0.75rem))` }}
-      >
-        <div />
-        <div />
-      </div>
-      <div
-        data-testid="hydration"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center font-bold text-white drop-shadow"
-      >
-        {hydration}%
-      </div>
+        style={{ left: `clamp(12px, ${width}%, calc(100% - 12px))` }}
+      />
     </div>
   );
 };

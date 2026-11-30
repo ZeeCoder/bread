@@ -1,5 +1,4 @@
 import { use } from "react";
-import { Button } from "@/components/ui/button";
 import { LanguageContext } from "@/language-context";
 
 const LanguageToggle = () => {
@@ -7,14 +6,14 @@ const LanguageToggle = () => {
   const next = language === "en" ? "hu" : "en";
 
   return (
-    <Button
-      size="icon-lg"
-      className="size-11 bg-add text-base font-bold uppercase text-white hover:bg-add/90"
+    <button
+      type="button"
+      className="grid size-11 place-items-center rounded-full border border-border text-sm font-semibold text-muted-foreground uppercase active:bg-secondary"
       aria-label={`Switch language to ${next.toUpperCase()}`}
       onClick={() => changeLanguage(next)}
     >
       {language}
-    </Button>
+    </button>
   );
 };
 
