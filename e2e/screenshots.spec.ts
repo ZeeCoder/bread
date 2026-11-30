@@ -79,16 +79,21 @@ for (const capture of ["screenshots", "video"] as const) {
     await pause();
     await shot("04-flour-swapped");
 
-    // Dragging the salt up by its grip, slowly, held halfway (task 009).
+    // Pressing and holding the salt's row, then dragging it up slowly, held halfway (task 009).
+    // The grip on the left drags at once.
     await page.evaluate(() => window.scrollTo(0, 0));
-    const grip = async (label: string) => {
-      const box = (await page.getByRole("button", { name: `Move ${label}` }).boundingBox())!;
+    const row = async (label: string) => {
+      const box = (await page
+        .getByTestId("ingredient")
+        .getByText(label, { exact: true })
+        .boundingBox())!;
       return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
     };
-    const salt = await grip("Salt");
-    const plain = await grip("Plain Flour");
+    const salt = await row("Salt");
+    const plain = await row("Plain Flour");
     const drag = await finger(page);
     await drag.down(salt);
+    await page.waitForTimeout(600);
     await drag.move({ x: salt.x, y: plain.y - 10 }, { steps: 30, delay: 30 });
     await pause();
     // A viewport screenshot: a full-page one would resize the page mid-drag.

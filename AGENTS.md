@@ -52,8 +52,8 @@ already decided there.
   Unit tests sit beside them
 - `src/calculator/`: the calculator's components. `calculator.tsx` the screen (the "Clean" design,
   decision 025), `ingredient-row.tsx` one ingredient's row, `hydration-bar.tsx` the slider whose
-  water is dragged to set the hydration, `use-reorder.ts` the dragging of a row by its grip to
-  reorder the recipe (task 009).
+  water is dragged to set the hydration, `use-reorder.ts` the dragging of a row, by its grip or
+  after a press and hold, to reorder the recipe (task 009).
   Tapping a row's weight opens `weight-editor.tsx` (decision 024): a bottom sheet with a typed field
   (`weight-input.tsx`, digits only) and `ruler.tsx`, whose flick-and-glide is `use-fling.ts`. A
   flour is removed and renamed there too

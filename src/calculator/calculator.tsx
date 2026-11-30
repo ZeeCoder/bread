@@ -61,7 +61,7 @@ const Calculator = ({ footer }: { footer?: ReactNode }) => {
                 key={id}
                 handle={reorder.handleProps(id)}
                 dragging={reorder.dragging === id}
-                style={reorder.rowStyle(index)}
+                row={reorder.rowProps(id, index)}
                 type={type}
                 label={name?.trim() || trans[label]}
                 weight={grams}

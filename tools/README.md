@@ -48,7 +48,8 @@ only the phone-only screen's.
 - `e2e/hydration.spec.ts`: dragging the water in the hydration bar, by touch and keyboard. Touch
   goes through `e2e/touch.ts` (Chromium's own touch input), so that scrolling and `touch-action`
   behave as on a phone; Playwright's mouse would pass without them
-- `e2e/reorder.spec.ts`: reordering the ingredients by their grip, by touch, mouse and keyboard
+- `e2e/reorder.spec.ts`: reordering the ingredients by their grip or a press and hold, by touch,
+  mouse and keyboard; a quick swipe on a row still scrolls
 - `e2e/mobile.spec.ts`: phone layout at 320 px (decision 008): tap targets of
   at least 44 px, inputs that don't clip their value, labels on one line, the sticky summary staying
   in view, no horizontal overflow
@@ -87,7 +88,7 @@ what is live may be broken: fix it or revert. Run the checks locally before push
 ## Screenshots
 
 `pnpm screenshots` walks through the app on a phone (default recipe, the weight editor flicked and
-typed, editing water, dragging the water, doubling, swapping and renaming a flour, dragging the salt up, Hungarian) and writes PNGs and `walkthrough.webm` to
+typed, editing water, dragging the water, doubling, swapping and renaming a flour, holding and dragging the salt up, Hungarian) and writes PNGs and `walkthrough.webm` to
 `e2e/artifacts/mobile/`, and shoots the desktop's "open it on your phone" screen, English and
 Hungarian, into `e2e/artifacts/desktop/` (both git-ignored). Send them to the user with
 SendUserFile.

@@ -105,3 +105,93 @@ test("a moved row keeps its weight, and a new flour still joins the flours", asy
     .toEqual(["Water", "Starter", "Plain Flour", "Rye Flour", "Wholemeal Flour", "Flour", "Salt"]);
   await expect(page.getByTestId("weight").first()).toHaveText("400");
 });
+
+/** The middle of a row's name, away from its grip and its weight. */
+const rowMiddle = async (page: Page, label: string) => {
+  const box = (await page
+    .getByTestId("ingredient")
+    .filter({ has: page.locator("label", { hasText: new RegExp(`^${label}$`) }) })
+    .locator("label")
+    .boundingBox())!;
+  return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+};
+
+/** Longer than the press that starts a drag (`HOLD` in use-reorder.ts). */
+const HOLD = 600;
+
+test("a row pressed and held is dragged by touch", async ({ page }) => {
+  const from = await rowMiddle(page, "Water");
+  const to = await rowMiddle(page, "Rye Flour");
+  const thumb = await finger(page);
+  await thumb.down(from);
+  await page.waitForTimeout(HOLD);
+  await expect(page.getByTestId("ingredient").last()).toHaveClass(/shadow-lg/);
+  await thumb.move({ x: from.x, y: to.y - 10 }, { steps: 20 });
+  await thumb.up();
+
+  await expect
+    .poll(() => labels(page))
+    .toEqual(["Starter", "Plain Flour", "Water", "Rye Flour", "Wholemeal Flour", "Salt"]);
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("a weight held and let go in place doesn't open its editor", async ({ page }) => {
+  const { x, y, width, height } = (await page.getByTestId("weight").first().boundingBox())!;
+  const thumb = await finger(page);
+  await thumb.down({ x: x + width / 2, y: y + height / 2 });
+  await page.waitForTimeout(HOLD);
+  await thumb.up();
+  await page.waitForTimeout(300);
+
+  await expect(page.getByRole("dialog")).toBeHidden();
+  expect(await labels(page)).toEqual([
+    "Starter",
+    "Plain Flour",
+    "Rye Flour",
+    "Wholemeal Flour",
+    "Salt",
+    "Water",
+  ]);
+
+  // A tap still opens it.
+  await page.getByTestId("weight").first().tap();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("a quick swipe on a row scrolls the page instead", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 500 });
+  const from = await rowMiddle(page, "Salt");
+  const thumb = await finger(page);
+  await thumb.down(from);
+  await thumb.move({ x: from.x, y: from.y - 200 }, { steps: 10 });
+  await thumb.up();
+
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  expect((await labels(page)).indexOf("Salt")).toBe(4);
+});
+
+test("a row pressed and held is dragged with a mouse", async ({ page }) => {
+  const from = await rowMiddle(page, "Starter");
+  const to = await rowMiddle(page, "Plain Flour");
+  await page.mouse.move(from.x, from.y);
+  await page.mouse.down();
+  await page.waitForTimeout(HOLD);
+  await page.mouse.move(from.x, to.y + 10, { steps: 10 });
+  await page.mouse.up();
+
+  await expect.poll(() => labels(page)).toEqual(expect.arrayContaining(["Plain Flour"]));
+  expect((await labels(page)).slice(0, 2)).toEqual(["Plain Flour", "Starter"]);
+});
+
+test("the page doesn't scroll while a held row is dragged", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 500 });
+  const from = await rowMiddle(page, "Starter");
+  const thumb = await finger(page);
+  await thumb.down(from);
+  await page.waitForTimeout(HOLD);
+  await thumb.move({ x: from.x, y: from.y + 140 }, { steps: 20 });
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await thumb.up();
+
+  expect((await labels(page)).indexOf("Starter")).toBeGreaterThan(0);
+});

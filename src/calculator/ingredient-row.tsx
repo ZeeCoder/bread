@@ -1,4 +1,4 @@
-import { use, useId, useState, type CSSProperties, type HTMLAttributes } from "react";
+import { use, useId, useState, type HTMLAttributes } from "react";
 import { GripVertical } from "lucide-react";
 import { LanguageContext } from "@/language-context";
 import type { IngredientType } from "@/recipe/recipe";
@@ -19,14 +19,15 @@ type Props = {
   handle: HTMLAttributes<HTMLButtonElement>;
   /** Set while this row is dragged. */
   dragging?: boolean;
-  style?: CSSProperties;
+  /** The row's press-and-hold and its place while a row is dragged (task 009). */
+  row: HTMLAttributes<HTMLLIElement>;
 };
 
 /**
  * One ingredient: a dot for what it is, the name with its baker's percentage and what the scale
  * reads after it, and the weight, big, as a button that opens the weight editor. A flour is
  * removed (decision 025) and renamed (task 006) from the editor. The grip on the left drags the
- * row to another place (task 009).
+ * row to another place at once, and so does the whole row after a press and hold (task 009).
  */
 const IngredientRow = ({
   type,
@@ -40,7 +41,7 @@ const IngredientRow = ({
   rename,
   handle,
   dragging = false,
-  style,
+  row,
 }: Props) => {
   const { trans } = use(LanguageContext);
   const id = useId();
@@ -50,10 +51,10 @@ const IngredientRow = ({
     <li
       data-testid="ingredient"
       className={cn(
-        "relative flex min-h-16 items-center gap-3 bg-background py-2",
+        "relative flex min-h-16 items-center gap-3 bg-background py-2 select-none [-webkit-touch-callout:none]",
         dragging && "z-10 shadow-lg",
       )}
-      style={style}
+      {...row}
     >
       {/* Wider than it looks: a 44 px target reaching into the page's margin. */}
       <button
